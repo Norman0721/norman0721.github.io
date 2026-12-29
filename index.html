@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffaf1">
+<title>颜旭 · 游戏策划作品集</title>
+<meta name="description" content="颜旭的玩法与关卡策划作品集。收录 Color Jump、《晚安，灯火巷》两款可玩作品、巴士调度解谜游戏关卡策划经历、Bubble Puzzle、电梯玩法实验和《武装原型》系统研究。">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://norman0721.github.io/">
+<meta property="og:title" content="颜旭 · 游戏策划作品集"><meta property="og:description" content="颜旭的玩法与关卡策划作品集。收录 Color Jump、《晚安，灯火巷》两款可玩作品、巴士调度解谜游戏关卡策划经历、Bubble Puzzle、电梯玩法实验和《武装原型》系统研究。">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://norman0721.github.io/"><meta property="og:image" content="https://norman0721.github.io/assets/media/share.jpg">
+<link rel="stylesheet" href="assets/home.css?v=e082e90c90">
+<link rel="stylesheet" href="assets/twin.css?v=07f4f044c9">
+<link rel="stylesheet" href="assets/common.css?v=6f4c3eb83a">
+<script>
+// Preserve the first action if the visitor clicks while deferred scripts load.
+(()=>{
+ let pending,notice,prompt,fallback
+ function clear(){
+  clearTimeout(prompt);clearTimeout(fallback)
+  notice?.remove();notice=null;pending=null
+ }
+ function early(e){
+  clear()
+  if(e.button||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey||e.defaultPrevented)return
+  const n=e.target.closest?.('button,a[href]:not([target])')
+  if(!n||n.disabled||!n.closest('main'))return
+  e.preventDefault();e.stopImmediatePropagation();pending=n
+  prompt=setTimeout(()=>{
+   notice=document.createElement('span')
+   notice.role='status';notice.textContent='正在载入…'
+   notice.style.cssText='position:fixed;z-index:1000;left:50%;bottom:8%;transform:translateX(-50%);padding:8px 18px;border-radius:22px;background:#34291f;color:#fffaf0;font:500 14px/1.5 system-ui;pointer-events:none'
+   document.body.append(notice)
+  },400)
+  if(n.matches('a[data-game],a[data-work]'))fallback=setTimeout(()=>{
+    const href=n.href;clear();location.assign(href)
+  },4500)
+ }
+ function cancel(e){if(e.key==='Escape')clear()}
+ window.addEventListener('click',early,true)
+ window.addEventListener('keydown',cancel)
+ window.addEventListener('pagehide',clear,{once:true})
+ document.addEventListener('DOMContentLoaded',()=>{
+  window.removeEventListener('click',early,true)
+  window.removeEventListener('keydown',cancel)
+  const n=pending;clear()
+  if(n?.isConnected&&!document.querySelector('dialog[open]')&&n.getClientRects().length)n.click()
+ },{once:true})
+})()
+
+</script>
+<script src="assets/home.js?v=5369ca49d4" defer></script>
+<script src="assets/journey.js?v=c7fa01c16c" defer></script>
+<script src="assets/player.js?v=310e31c02d" defer></script>
+</head>
+<body>
+<main id="paper-folio" aria-label="颜旭的游戏策划作品集">
+<div class="fx-site" data-page="home">
+<header class="fx-top">
+<a class="fx-identity" id="home-mark" href="#home" aria-label="颜旭，返回作品集首页顶部">
+<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-15 24 24)"><path d="M24 24C-3 29-6-4 13 2Q24 5 24 24" fill="#cd582f"/><path d="M24 24C19-3 52-6 46 13Q43 24 24 24" fill="#e0a82c"/><path d="M24 24C51 19 54 52 35 46Q24 43 24 24" fill="#547f78"/><path d="M24 24C29 51-4 54 2 35Q5 24 24 24" fill="#95a554"/></g></svg><b>颜旭</b>
+<span class="fx-identity-lines"><strong>玩法与关卡策划实习</strong><small>浙江大学 · 2028 届</small></span>
+</a>
+<nav aria-label="作品集导航">
+ <a href="#works" data-page-link="index">项目目录</a>
+ <a href="#experience" data-page-link="experience">实习与外包</a>
+ <a href="#about" data-page-link="about">个人简介</a>
+</nav>
+</header>
+<nav class="backline" aria-label="返回阅读位置" hidden>
+ <a href="#home" data-return>← 返回首页</a>
+ <a class="context-home" href="#home" aria-label="颜旭，回作品集首页"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-15 24 24)"><path d="M24 24C-3 29-6-4 13 2Q24 5 24 24" fill="#cd582f"/><path d="M24 24C19-3 52-6 46 13Q43 24 24 24" fill="#e0a82c"/><path d="M24 24C51 19 54 52 35 46Q24 43 24 24" fill="#547f78"/><path d="M24 24C29 51-4 54 2 35Q5 24 24 24" fill="#95a554"/></g></svg>颜旭</a>
+</nav>
+<section class="fx-main twin" aria-label="个人代表作">
+<h1 class="sr">颜旭的游戏策划作品集 · 个人代表作</h1>
+<article class="pick day">
+ <a href="color-jump/index.html" id="hero-art" class="artwork" aria-label="查看 Color Jump 项目详情" tabindex="-1">
+  <img class="scene" src="color-jump/art/C-13fde8ca.webp" fetchpriority="high" width="898" height="1752" alt="">
+  <img class="bird" src="color-jump/art/Cbird-d8f86a14.webp" fetchpriority="high" alt="" width="507" height="564">
+ </a>
+ <div class="lead">
+  <div class="folio-meta"><em>01</em> 个人代表作<span></span>平台跳跃解谜</div>
+  <h2><a href="color-jump/index.html" id="hero-title">Color Jump</a></h2>
+  <p>踩同色板升一挡，换色降一挡。<br>绕路去摘一颗星，还能跃上前面的高台吗？</p>
+  <div class="art-links">
+   <a class="play-now" id="hero-play" href="color-jump/play.html" aria-label="完整试玩 Color Jump" data-game aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6h5c3 0 4 5 5 10.5.6 4-2 4.5-4 2.4L15 16H9l-3 2.9c-2 2.1-4.6 1.6-4-2.4C3 11 4 6 7 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></svg>完整试玩</a>
+   <a class="see-more" id="hero-details" href="color-jump/index.html">设计详情 <i aria-hidden="true">→</i></a>
+   <span>50 关 · 无尽模式</span>
+  </div>
+  <a class="short-case" id="jump-case-06" href="color-jump/index.html#level-6"><strong>路线设计</strong><span>同一块红板，两种起跳高度</span><i aria-hidden="true">→</i></a>
+ </div>
+</article>
+<article class="pick night">
+ <a href="luma-lane/index.html" id="lane-art" class="artwork" aria-label="查看晚安，灯火巷项目详情" tabindex="-1">
+  <img class="scene" fetchpriority="high" src="luma-lane/art/night.webp" width="941" height="1672" alt="">
+ </a>
+ <div class="lead">
+  <div class="folio-meta"><em>02</em> AI Native 备赛作品<span></span>数字逻辑解谜</div>
+  <h2><a href="luma-lane/index.html" id="lane-title">晚安，灯火巷</a></h2>
+  <p>每只猫头鹰只记得身边亮了几扇窗。<br>结合行列数字，还原整条巷子的灯光。</p>
+  <div class="art-links">
+   <a class="play-now" id="lane-play" href="luma-lane/play.html" aria-label="完整试玩晚安，灯火巷" data-work="luma" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6h5c3 0 4 5 5 10.5.6 4-2 4.5-4 2.4L15 16H9l-3 2.9c-2 2.1-4.6 1.6-4-2.4C3 11 4 6 7 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></svg>完整试玩</a>
+   <a class="see-more" id="lane-details" href="luma-lane/index.html">设计详情 <i aria-hidden="true">→</i></a>
+   <span>5 章 · 50 关</span>
+  </div>
+  <a class="short-case" id="lane-case-16" href="luma-lane/index.html#shared"><strong>推理设计</strong><span>各差两盏，为什么只需三盏？</span><i aria-hidden="true">→</i></a>
+ </div>
+</article>
+</section>
+
+<section class="fx-exp" id="bus-project" aria-label="商业项目经历">
+ <div class="section-label"><h2>商业项目经历</h2><i></i><a id="full-history" href="#experience">查看完整经历 <span aria-hidden="true">→</span></a></div>
+ <div class="home-bus">
+  <a class="home-station" id="home-bus-art" href="bus/index.html" aria-label="查看巴士调度解谜游戏案例"><img class="station" src="assets/media/bus-station.svg" width="668" height="448" alt=""></a>
+  <div class="home-summary">
+   <div class="bus-name"><h3><a href="bus/index.html" id="home-bus-name">巴士调度解谜游戏</a></h3><span>关卡策划</span></div>
+   <div class="history-brief">
+    <div><b>全职实习</b><span>2026 年 7 月至 9 月初</span></div>
+    <p>参与关卡制作和难度调整，与策划同事完善机制规则，设计教学关并跟进验收。</p>
+    <div><b>外包合作</b><span>2026 年 10 月至 12 月</span></div>
+    <p>受原团队邀请继续设计新关。对照相邻关卡的出车顺序，筛除解法雷同的方案，结合验关反馈复测关键步骤。</p>
+   </div>
+   <div class="bus-total"><span class="count">累计交付 <strong>300</strong> 余关，含原创与改版</span><a class="bus-link" id="home-bus-case" href="bus/index.html">查看项目详情 <span aria-hidden="true">→</span></a></div>
+  </div>
+ </div>
+<div class="bus-notes" role="group" aria-label="商业项目案例">
+<a class="home-case" id="bus-case-bn-mechanics" href="bus/index.html#bn-mechanics"><span class="case-kind">机制教学</span><span class="case-title">转向车的前两关</span><span class="turn" aria-hidden="true">→</span></a>
+<a class="home-case" id="bus-case-bn-319" href="bus/index.html#bn-319"><span class="case-kind">验关复盘</span><span class="case-title">自动策略漏掉的第 34 手</span><span class="turn" aria-hidden="true">→</span></a>
+</div>
+</section>
+<section class="fx-works" id="works" aria-label="项目目录">
+ <div class="section-label" data-home-only><h2>其他作品</h2><i></i><a id="all-work" href="#works">项目目录 <span aria-hidden="true">→</span></a></div>
+ <div class="section-label" data-index-only hidden><h1>项目目录</h1><i></i><span>PROJECTS</span></div>
+ <div class="row-list">
+<article id="works-01" class="project-row catalog-color-jump" hidden>
+<a class="row-main row-layout" href="color-jump/index.html" id="visit-01" aria-label="01　Color Jump，查看项目详情" aria-describedby="summary-1">
+ <img width="156" height="108" class="row-art" src="assets/media/folio-jump.webp" alt="">
+ <span class="row-name"><span class="row-label"><span class="row-number">01</span>个人代表作</span><b>Color Jump</b></span>
+ <span class="row-copy" id="summary-1">用跳板的颜色决定下一跳的高度。在 50 个主线关卡里，选择直达终点或绕路摘星。另有无尽模式，可切换海风和纸艺两套主题。</span>
+ <span class="row-forward" aria-hidden="true">→</span>
+</a>
+<div class="q-panel"><a class="q-button" href="color-jump/play.html" data-game aria-haspopup="dialog"><span>完整试玩</span></a></div>
+</article>
+<article id="works-lane" class="project-row catalog-luma" hidden>
+<a class="row-main row-layout" href="luma-lane/index.html" id="visit-lane" aria-label="02　晚安，灯火巷，查看项目详情" aria-describedby="summary-lane">
+ <img width="156" height="108" class="row-art" src="assets/media/folio-lane.webp" alt="">
+ <span class="row-name"><span class="row-label"><span class="row-number">02</span>AI Native 备赛作品</span><b>晚安，灯火巷</b></span>
+ <span class="row-copy" id="summary-lane">根据行列数字和猫头鹰看到的灯数，推断哪几扇窗该亮。50 道谜题串成五段夜间投递的故事，每次点灯都要兼顾几条线索。</span>
+ <span class="row-forward" aria-hidden="true">→</span>
+</a>
+<div class="q-panel"><a class="q-button" href="luma-lane/play.html" data-work="luma" aria-haspopup="dialog"><span>完整试玩</span></a></div>
+</article>
+<article id="works-02" class="project-row catalog-bus" hidden>
+<a class="row-main row-layout" href="bus/index.html" id="visit-02" aria-label="03　巴士调度解谜游戏，查看项目详情" aria-describedby="summary-2">
+ <img width="156" height="108" class="row-art" src="assets/media/bus-station.svg" alt="">
+ <span class="row-name"><span class="row-label"><span class="row-number">03</span>商业项目</span><b>巴士调度解谜游戏</b></span>
+ <span class="row-copy" id="summary-2">全职实习及外包期间参与关卡制作、机制教学与难度调整。从两种发车顺序入手，看同一批乘客如何影响四个车位的周转。</span>
+ <span class="row-forward" aria-hidden="true">→</span>
+</a>
+<div class="q-panel"><a class="q-button" id="works-02-demo" href="bus/index.html#bn-demo">推演第 55 关</a></div>
+</article>
+<article id="works-03" class="project-row catalog-bubble">
+<div class="row-layout">
+ <img width="156" height="108" class="row-art" src="assets/media/folio-bubble.webp" alt="">
+ <a class="row-main row-name" href="bubble/index.html" id="visit-03" aria-label="04　Bubble Puzzle，查看项目详情" aria-describedby="summary-3">
+  <span class="row-label"><span class="row-number">04</span>游戏与工具</span><b>Bubble Puzzle</b>
+ </a>
+ <div class="row-copy">
+  <span id="summary-3">成对的泡泡能够互换颜色，相同的消除数量可能留下不同的残局。游戏收录 50 个关卡，配有独立编辑器和逐发推演工具。</span>
+  <a data-home-only class="home-case" id="more-case-3" href="bubble/index.html#level-47"><span class="case-title">第 47 关 · 把失误放回三次撤销之内</span><span class="turn" aria-hidden="true">→</span></a>
+ </div>
+ <span class="row-forward" aria-hidden="true">→</span>
+</div>
+<div class="q-panel"><button class="q-button" id="quick-3" type="button" aria-label="体验Bubble Puzzle" aria-expanded="false" aria-controls="choices-3">体验<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+<div id="choices-3" class="q-choices" role="group" aria-label="Bubble Puzzle体验选项" hidden><a class="q-option" href="bubble/play.html" data-work="bubble" aria-haspopup="dialog"><span>完整游戏</span><small>V1.20</small></a>
+<a class="q-option" href="bubble/editor.html#/editor.html" data-work="editor" aria-haspopup="dialog"><span>关卡编辑器</span><small>V1.10</small></a>
+<a class="q-option" href="bubble/compare.html#12" data-work="replay/12" aria-haspopup="dialog"><span>逐发推演</span><small>从第 12 关开始</small></a></div></div>
+</article>
+<article id="works-04" class="project-row catalog-elevators">
+<a class="row-main row-layout" href="elevators/index.html" id="visit-04" aria-label="05　电梯玩法实验，查看项目详情" aria-describedby="summary-4">
+ <img width="156" height="108" class="row-art" src="assets/media/folio-lifts.webp" alt="">
+ <span class="row-name"><span class="row-label"><span class="row-number">05</span>玩法原型</span><b>电梯玩法实验</b></span>
+ <span class="row-copy" id="summary-4">围绕选楼动作展开的三款原型。《终点开牌》《方块航站楼》和《同楼搭子》分别探索卡牌组合、空间拼图与乘客调度。</span>
+ <span class="row-forward" aria-hidden="true">→</span>
+</a>
+<div class="q-panel"><button class="q-button" id="quick-4" type="button" aria-label="试玩电梯玩法实验" aria-expanded="false" aria-controls="choices-4">试玩<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+<div id="choices-4" class="q-choices" role="group" aria-label="电梯玩法实验试玩选项" hidden><a class="q-option" href="elevators/tickets.html" data-work="tickets" aria-haspopup="dialog"><span>终点开牌</span><small>卡牌组合</small></a>
+<a class="q-option" href="elevators/terminal.html" data-work="terminal" aria-haspopup="dialog"><span>方块航站楼</span><small>空间拼图</small></a>
+<a class="q-option" href="elevators/neighbors.html" data-work="neighbors" aria-haspopup="dialog"><span>同楼搭子</span><small>乘客调度</small></a></div></div>
+</article>
+<article id="works-05" class="project-row catalog-broforce">
+<a class="row-main row-layout" href="broforce/index.html" id="visit-05" aria-label="06　《武装原型》，查看项目详情" aria-describedby="summary-5">
+ <img width="156" height="108" class="row-art" src="assets/media/folio-study.webp" alt="">
+ <span class="row-name"><span class="row-label"><span class="row-number">06</span>系统研究</span><b>《武装原型》</b></span>
+ <span class="row-copy" id="summary-5">从一座自拟岗楼的四条进攻路线出发，分析地形破坏、角色能力与救援时机之间的关系。附 60 页交互式研究报告。</span>
+ <span class="row-forward" aria-hidden="true">→</span>
+</a>
+<div class="q-panel"><a class="q-button" href="broforce/study.html" data-work="study" aria-haspopup="dialog"><span>阅读报告</span></a></div>
+</article>
+ </div>
+</section>
+<section class="fx-experience" id="experience" hidden>
+ <div class="section-label"><h1>实习与外包</h1><i></i><span>EXPERIENCE</span></div>
+ <a class="experience-banner" id="experience-project" href="bus/index.html">
+  <img class="station" src="assets/media/bus-station.svg" width="668" height="448" alt="">
+  <div><div class="tiny-title">商业项目　/　关卡策划</div>
+   <h2>巴士调度解谜游戏</h2>
+   <p>一款围绕车辆调度与乘客分配展开的休闲解谜游戏。车站只有四个车位，未坐满的巴士会留在站内等客。</p>
+   <span class="inline-link">查看完整项目 <span aria-hidden="true">→</span></span>
+  </div>
+ </a>
+ <div class="timeline">
+  <article class="appointment" id="internship">
+   <div class="period"><h2>全职实习</h2><span>2026 年 7 月至 9 月初</span></div>
+   <div class="duties">
+    <h3>关卡制作与编排</h3>
+    <p>参与新关设计、旧关重排和难度调整。重排车阵时保留关键车辆之间的阻挡关系，先复测原有解法，再检查原本要到中段才能打开的出口有没有提前出现。</p>
+    <p>参与整组关卡的编排，安排新机制的首次教学、后续练习和组合挑战，在连续的难关之间穿插节奏较缓的关卡。</p>
+    <h3>机制设计与验收</h3>
+    <p>与项目组策划共同梳理新机制的触发条件、使用限制和组合规则，完善需求文档。负责新机制的教学关设计，并与程序同事逐项核对游戏中的实际表现。</p>
+    <a class="experience-note" id="teaching-note" href="bus/index.html#bn-mechanics">
+     <b>关联案例 · 转向车的前两关</b>
+     <span>转向车的第一关让玩家看清车头掉转。下一关在出口旁加一辆车，同样一次掉头就会改变出车顺序。</span>
+     <strong>查看机制教学 <i aria-hidden="true">→</i></strong>
+    </a>
+   </div>
+  </article>
+  <article class="appointment" id="outsourcing">
+   <div class="period"><h2>外包合作</h2><span>2026 年 10 月至 12 月</span></div>
+   <div class="duties">
+    <h3>新关设计与交付</h3>
+    <p>实习结束后，以外包形式继续为同一项目分批制作新关。根据每关的设计目标安排车阵与乘客队列，试走关键路线。交付前对照相邻关卡的通关顺序，筛除布局不同、解法却高度相似的方案。</p>
+    <h3>验关反馈与难度复核</h3>
+    <p>结合验关记录复查不同的出车路线。遇到还能继续操作、实际已无法通关的局面，沿出车顺序往回查，分别记录做出关键选择、后果显现和最后还能补救的时刻，再从同一处分岔尝试其他走法。</p>
+    <a class="experience-note" id="review-note" href="bus/index.html#bn-review">
+     <b>关联案例 · 失败之后的下一次尝试</b>
+     <span>第 318 关和第 319 关都需要为后车留出乘客。验关反馈中，前者每次重开都有新的思路，后者却很难判断应该从哪一步重新尝试。</span>
+     <strong>对照第 318、319 关的验关记录 <i aria-hidden="true">→</i></strong>
+    </a>
+   </div>
+  </article>
+ </div>
+ <a class="job-credits" id="experience-credits" href="bus/index.html#bn-delivery">查看工作分工与 AI 辅助范围 <span aria-hidden="true">→</span></a>
+</section>
+<section class="fx-about" id="about" hidden>
+ <div class="section-label"><h1>个人简介</h1><i></i><span>PROFILE</span></div>
+ <div class="profile-lead">
+  <div class="profile-bio">
+   <h2>颜旭</h2>
+   <div class="school">浙江大学 · 茶学本科 · 预计 2028 年毕业</div>
+   <div class="goal">求职方向　玩法策划、关卡策划实习</div>
+   <p>我曾以<a id="about-intern" href="#internship">全职实习</a>和<a id="about-outsource" href="#outsourcing">外包合作</a>两种形式，参与同一款<a id="about-bus" href="bus/index.html">巴士调度解谜游戏</a>的关卡制作，工作涵盖关卡设计、机制教学、难度调整与版本验收。</p>
+   <p>两款个人代表作分别是平台跳跃解谜游戏 Color Jump 和为 AI Native 比赛开发的《晚安，灯火巷》。我还做了泡泡消除游戏、关卡编辑器和三款电梯原型。</p>
+  </div>
+  <aside class="thinking">
+   <h2>对游戏设计的关注</h2>
+   <p>我喜欢把选择藏在简单的操作里。小鸟踩哪种颜色，会改变下一跳的高度。邮差点亮一扇窗，可能同时满足一行、一列和两只猫头鹰的要求。</p>
+   <p>我也在意玩家做选择前能看见什么。做跳跃关卡时，我把不影响落点的连线删掉。做点灯谜题时，我让提示指出值得比较的两条线索，把最后一步留给玩家。</p>
+  </aside>
+ </div>
+ <div class="section-label" id="responsibilities"><h2>个人项目职责</h2><i></i></div>
+ <div class="roles">
+  <a class="role-line" id="role-01" href="color-jump/index.html">
+ <b>Color Jump</b><span>提出颜色影响跳高的核心规则，试玩原型后改由落点决定颜色。比较多套联动板方案，保留会影响落点选择的改色关系。</span><i aria-hidden="true">→</i>
+</a>
+  <a class="role-line" id="role-lane" href="luma-lane/index.html">
+ <b>晚安，灯火巷</b><span>确定逐格排除和多条线索合看的玩法方向。比较不同题材，用亮窗表现解题进度，重新安排新手提示和道具开放顺序。</span><i aria-hidden="true">→</i>
+</a>
+  <a class="role-line" id="role-03" href="bubble/index.html">
+ <b>Bubble Puzzle</b><span>负责玩法设计、关卡评审与版本取舍。结合逐发推演，比较错误显现时还剩多少补救机会。</span><i aria-hidden="true">→</i>
+</a>
+  <a class="role-line" id="role-04" href="elevators/index.html">
+ <b>电梯玩法实验</b><span>围绕同一次选楼构思三种玩法，试玩原型并比较计分、装载与乘客转舱规则。</span><i aria-hidden="true">→</i>
+</a>
+  <a class="role-line" id="role-05" href="broforce/index.html">
+ <b>《武装原型》</b><span>开展个人系统研究，通过自拟岗楼的四条路线，分析地形破坏、角色能力与救援时机。</span><i aria-hidden="true">→</i>
+</a>
+ </div>
+ <div class="section-label" id="ai-scope"><h2>AI 辅助范围</h2><i></i></div>
+ <dl class="assistance">
+  <div><dt>玩法与原型开发</dt><dd>我负责玩法构思、原型评审与版本取舍。AI 辅助讨论备选方案、编写程序、生成美术素材和制作原型。</dd></div>
+  <div><dt>关卡制作与验证</dt><dd>辅助生成候选配置、核对数据、搜索路线、自动回放并整理记录。商业关卡结合个人试走、团队协作与验关反馈调整。</dd></div>
+  <div><dt>系统研究</dt><dd>辅助归纳公开资料和制作图表。自拟情境与概率算例均标明推演条件。</dd></div>
+ </dl>
+ <p class="verification">程序验证、个人试玩和真人验关分别记录。自动回放可以复现具体走法，玩家能否察觉线索仍需通过试玩观察。</p>
+</section>
+<footer class="fx-end">
+ <a href="#home" class="home-end">© 颜旭　/　作品集首页</a>
+ <nav aria-label="更多信息">
+  <a href="#works" data-about-only hidden>项目目录</a>
+  <a href="#experience" data-about-only hidden>实习与外包</a>
+  <a href="#about" data-unless-about>个人简介与项目分工 →</a>
+  <a class="gh" href="https://github.com/Norman0721/norman0721.github.io" target="_blank" rel="noopener">GitHub<span data-about-only hidden> 作品集</span> ↗</a>
+ </nav>
+</footer>
+</div>
+</main>
+<dialog id="player" aria-labelledby="game-heading">
+  <header class="player-bar">
+    <button id="exit" type="button" autofocus aria-label="返回作品页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回作品页</button>
+    <div id="game-heading"><b>Color Jump</b> <span>海风晴日</span></div>
+    <div class="viewer-tools">
+      <button id="expand" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>全屏</button>
+      <a id="separate" href="color-jump/play.html" target="_blank" rel="noopener">独立打开 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </header>
+  <div id="game-container">
+    <div class="loading-game" role="status">
+      <b aria-hidden="true"></b>
+      <span>正在载入…</span>
+      <a href="color-jump/play.html" target="_blank" rel="noopener" id="fallback" hidden>在新标签页中打开 ↗</a>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>

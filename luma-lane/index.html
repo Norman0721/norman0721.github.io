@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf8">
+<title>晚安，灯火巷 · 颜旭的游戏策划作品集</title>
+<meta name="description" content="用行列数字和猫头鹰身边的灯数还原街景。体验 50 关逻辑谜题，动手解一道共享线索题，了解新手教学与道具安排。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://norman0721.github.io/luma-lane/">
+<meta property="og:title" content="晚安，灯火巷 · 颜旭的游戏策划作品集">
+<meta property="og:description" content="用行列数字和猫头鹰身边的灯数还原街景。体验 50 关逻辑谜题，动手解一道共享线索题，了解新手教学与道具安排。">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://norman0721.github.io/luma-lane/"><meta property="og:image" content="https://norman0721.github.io/assets/media/share.jpg">
+<link rel="stylesheet" href="../assets/common.css?v=6f4c3eb83a">
+<link rel="stylesheet" href="../assets/journey.css?v=147e5f2312">
+<link rel="stylesheet" href="../assets/book.css?v=3c443ddde4">
+<link rel="stylesheet" href="../assets/lane.css?v=d3f1060f82">
+<script>
+// Preserve the first action if the visitor clicks while deferred scripts load.
+(()=>{
+ let pending,notice,prompt,fallback
+ function clear(){
+  clearTimeout(prompt);clearTimeout(fallback)
+  notice?.remove();notice=null;pending=null
+ }
+ function early(e){
+  clear()
+  if(e.button||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey||e.defaultPrevented)return
+  const n=e.target.closest?.('button,a[href]:not([target])')
+  if(!n||n.disabled||!n.closest('main'))return
+  e.preventDefault();e.stopImmediatePropagation();pending=n
+  prompt=setTimeout(()=>{
+   notice=document.createElement('span')
+   notice.role='status';notice.textContent='正在载入…'
+   notice.style.cssText='position:fixed;z-index:1000;left:50%;bottom:8%;transform:translateX(-50%);padding:8px 18px;border-radius:22px;background:#34291f;color:#fffaf0;font:500 14px/1.5 system-ui;pointer-events:none'
+   document.body.append(notice)
+  },400)
+  if(n.matches('a[data-game],a[data-work]'))fallback=setTimeout(()=>{
+    const href=n.href;clear();location.assign(href)
+  },4500)
+ }
+ function cancel(e){if(e.key==='Escape')clear()}
+ window.addEventListener('click',early,true)
+ window.addEventListener('keydown',cancel)
+ window.addEventListener('pagehide',clear,{once:true})
+ document.addEventListener('DOMContentLoaded',()=>{
+  window.removeEventListener('click',early,true)
+  window.removeEventListener('keydown',cancel)
+  const n=pending;clear()
+  if(n?.isConnected&&!document.querySelector('dialog[open]')&&n.getClientRects().length)n.click()
+ },{once:true})
+})()
+
+</script>
+<script src="../assets/book.js?v=77d12336b6" defer></script>
+<script src="../assets/lane.js?v=2b6d6ea4c8" defer></script>
+<script src="../assets/journey.js?v=c7fa01c16c" defer></script>
+<script src="../assets/player.js?v=310e31c02d" defer></script>
+</head>
+<body data-project-id="lane" data-game="lane" data-short-name="晚安，灯火巷">
+<main id="lane-book" class="book" aria-label="颜旭的游戏策划作品集 · 晚安，灯火巷"><div class="book-paper">
+<header class="yx-head" id="yx-head">
+ <a class="yx-mark" href="../index.html" data-home aria-label="颜旭，返回作品集首页顶部"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-15 24 24)"><path d="M24 24C-3 29-6-4 13 2Q24 5 24 24" fill="#cd582f"/><path d="M24 24C19-3 52-6 46 13Q43 24 24 24" fill="#e0a82c"/><path d="M24 24C51 19 54 52 35 46Q24 43 24 24" fill="#547f78"/><path d="M24 24C29 51-4 54 2 35Q5 24 24 24" fill="#95a554"/></g></svg><b>颜旭</b></a>
+ <a class="yx-book" href="#overview" aria-label="晚安，灯火巷，项目概览">
+  <b>晚安，灯火巷</b><span>AI Native 备赛作品</span>
+ </a>
+ <button type="button" class="yx-fold" aria-expanded="false" aria-controls="yx-sections">本页章节 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+ <nav class="yx-sections" id="yx-sections" aria-label="本页章节">
+    <a class="yx-overview" href="#overview">项目概览</a>
+    <a href="#shared" data-chapter-link>推理设计</a>
+    <a href="#teaching" data-chapter-link>新手引导</a>
+    <a href="#tools" data-chapter-link>道具设计</a>
+    <a href="#look" data-chapter-link>题材选择</a>
+    <a href="#files" data-chapter-link>项目分工</a>
+ </nav>
+ <nav class="yx-links" aria-label="作品集导航">
+  <a class="yx-return" href="#overview" data-return>项目概览</a>
+  <a class="yx-directory" href="../index.html#works-lane" data-directory>项目目录</a>
+ </nav>
+ <span class="yx-track" aria-hidden="true"><i></i></span>
+</header><section class="opening" id="overview" aria-label="项目概览">
+ <div class="opening-copy">
+  <div class="stamp">02 / 06　个人代表作 · 数字逻辑解谜</div>
+  <h1>晚安，灯火巷</h1>
+  <h2>谁为邮差留了一盏灯？</h2>
+  <p>行列数字给出整排亮窗的数量，猫头鹰只数身边八格，斜角也算。把这两类线索合起来，帮小邮差还原夜里的街景。</p>
+  <div class="go"><a class="solid" id="book-play" href="play.html" data-game aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6h5c3 0 4 5 5 10.5.6 4-2 4.5-4 2.4L15 16H9l-3 2.9c-2 2.1-4.6 1.6-4-2.4C3 11 4 6 7 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></svg>完整试玩</a><a class="text-go" id="first-case" href="#shared">试解一道题<span aria-hidden="true">→</span></a></div>
+ </div>
+ <div class="covers" aria-label="实机画面，点击可放大">
+  <button class="device behind" data-zoom="lane-16b" aria-label="放大第 16 关 · 合看线索"><img src="../assets/feature/lane-16b.webp" fetchpriority="high" alt="第 16 关 · 合看线索" width="558" height="1208"></button>
+  <button class="device front" data-zoom="lane" aria-label="放大游戏首页"><img src="../assets/feature/lane.webp" fetchpriority="high" alt="晚安，灯火巷 · 游戏首页" width="558" height="1208"></button>
+ </div>
+</section>
+<div class="facts">
+ <div><small>我的工作</small><b>题材选择、关卡评审与引导设计</b></div>
+ <div><small>游戏内容</small><b>5 章 · 50 关 · 3 种道具</b></div>
+ <div><small>项目背景</small><b>乐信圣文 AI Native 备赛作品</b></div>
+</div>
+<section class="chapter" id="shared">
+ <div class="heading"><b>01</b><h2>推理设计</h2><i></i><small>LOGIC</small></div>
+ <div class="spread trial">
+  <div class="copy">
+   <div class="sub">第 16 关 · 同一盏灯</div>
+   <h3>各差两盏，为什么只需三盏？</h3>
+   <p>每只猫头鹰只数自己周围八格里的灯，斜角也算。图中已亮两盏，打叉的窗已排除。</p>
+   <p>小睡帽和黑羽各缺两盏，整盘却只剩三盏可点。哪一扇窗一定要亮？</p>
+   <div class="steps" aria-label="推理演示步骤">
+    <button data-short="看范围" value="0" aria-pressed="true"><b>1</b><span>先看小睡帽能看见哪些窗</span></button>
+    <button data-short="找重叠" value="1" aria-pressed="false"><b>2</b><span>把两份记录叠在一起</span></button>
+    <button data-short="点亮窗" value="2" aria-pressed="false"><b>3</b><span>点亮同时计数的那扇窗</span></button>
+   </div>
+   <a href="play.html?level=16" class="text-go" data-game aria-haspopup="dialog" id="try-shared">从头解第 16 关 <span aria-hidden="true">→</span></a>
+  </div>
+  <figure class="owl-demo">
+   <div class="demo-top"><span>局面推演</span><strong id="total-now">已点亮 2 / 5</strong><button id="reset-puzzle">重置</button></div>
+   <div id="puzzle" aria-label="第 16 关局部推演，点击猫头鹰查看范围，点击窗户判断共享位置"></div>
+   <div class="gaps" role="group" aria-label="选择观察范围">
+    <button value="1" aria-pressed="true"><img src="art/faces1.webp" width="40" height="43" alt=""><span>小睡帽 · 差 2</span></button>
+    <button value="2" aria-pressed="false"><img src="art/faces2.webp" width="40" height="43" alt=""><span>黑羽 · 差 2</span></button>
+   </div>
+   <figcaption id="puzzle-line" aria-live="polite">点两只猫头鹰查看各自的范围，再试着点亮共用的窗。</figcaption>
+  </figure>
+ </div>
+ <p class="aside"><strong>关卡取舍</strong>我把这道题放在 4 × 4 的小棋盘里。两只猫头鹰的视野只重叠一格，玩家可以用全盘剩余的灯数，反推这格一定要亮。</p>
+</section>
+<section class="chapter" id="teaching">
+ <div class="heading"><b>02</b><h2>新手引导</h2><i></i><small>ONBOARDING</small></div>
+ <div class="spread">
+  <div class="duo" id="teaching-visual">
+   <figure><button class="still" data-zoom="old"><img src="../assets/feature/lane-old.webp" loading="lazy" alt="调整前 · 独立教学例题"></button><figcaption>调整前 · 先看例题</figcaption></figure>
+   <figure><button class="still" data-zoom="new"><img src="../assets/feature/lane-first.webp" loading="lazy" alt="调整后 · 首关直接点灯"></button><figcaption>调整后 · 直接解题</figcaption></figure>
+  </div>
+  <div class="copy">
+   <div class="sub">从例题弹窗到盘面提示</div>
+   <h3>把第一步留在玩家的棋盘上</h3>
+   <p>早期把点灯、猫头鹰和道具分别做成例题。按默认顺序玩，前七关有六关会自动弹出教学。我把例题移进可随时翻看的玩法说明，让玩家点亮首关的两扇窗，同时看懂行、列和邻格计数。</p>
+   <div class="options lesson-tabs" role="group" aria-label="切换教学场景">
+    <button value="0" aria-pressed="true">改版前后</button>
+    <button value="1" aria-pressed="false">点亮两窗</button>
+    <button value="2" aria-pressed="false">合看线索</button>
+   </div>
+   <p id="teaching-note" class="tab-copy" aria-live="polite">最下一排要求亮两盏，恰好只有两扇窗。玩家可以照着提示点，也可以从别处开始。</p>
+   <a href="play.html?level=1" id="try-one" class="text-go" data-game aria-haspopup="dialog">试玩第 1 关 <span aria-hidden="true">→</span></a>
+  </div>
+ </div>
+ <div class="pace backtop">
+  <h3 class="small-title">什么时候才值得提醒？</h3>
+  <p>先让玩家自己找到能直接判断的格子。等单条线索不足以继续推理，才提醒玩家可以比较哪几处。如果玩家已经自己找到了这组线索，就跳过这次提示。</p>
+  <ol>
+   <li><a href="play.html?level=3" aria-haspopup="dialog" data-game id="try-three"><b>03</b><strong>比较范围</strong><span>第二列排空后，两只都差两盏。谁多看见了几扇窗？</span></a></li>
+   <li><a href="play.html?level=5" aria-haspopup="dialog" data-game id="try-five"><b>05</b><strong>比较差额</strong><span>主动选中两只后，提示斜纹区两边都算。差的一盏在哪里？</span></a></li>
+   <li><a href="play.html?level=12" aria-haspopup="dialog" data-game id="try-twelve"><b>12</b><strong>合并两列</strong><span>前两列各差一盏，一只猫头鹰差两盏。试着把两列看成一组。</span></a></li>
+   <li><a href="play.html?level=16" aria-haspopup="dialog" data-game id="try-sixteen"><b>16</b><strong>对照全盘</strong><span>局部需要的灯比全盘余量多一盏。回头找那扇共用的窗。</span></a></li>
+  </ol>
+  <p class="note">点击关号可直接试玩。首次跳关只介绍数字和邻格，后续提示取决于当前盘面和已学过的内容。</p>
+ </div>
+</section>
+<section class="chapter" id="tools">
+ <div class="heading"><b>03</b><h2>道具设计</h2><i></i><small>HINTS</small></div>
+ <div class="spread assistance">
+  <div class="copy">
+   <div class="sub">开放顺序与使用限制</div>
+   <h3>先让玩家决定查哪一格</h3>
+   <p>我把能指定位置的「查一窗」放在最前面，让玩家先形成猜测，再验证它。等题目变复杂，再为无从下手和怀疑记错的玩家各提供一种帮助。</p>
+   <div class="tool-list">
+    <div><img src="art/lens.webp" loading="lazy" alt=""><div><b>查一窗 <small>第 4 关</small></b><p>选一扇未定窗，确认该点亮还是划空。取消选择不扣道具。</p></div></div>
+    <div><img src="art/lantern.webp" loading="lazy" alt=""><div><b>引路灯 <small>第 7 关</small></b><p>找不到下一步时，确认后自动点亮一扇正确的窗。</p></div></div>
+    <div><img src="art/eraser22.webp" loading="lazy" alt=""><div><b>纠错橡皮 <small>第 9 关</small></b><p>擦掉一处错记，把这格交回玩家判断。没有错记时不消耗。</p></div></div>
+   </div>
+  </div>
+  <div>
+   <div class="duo">
+    <figure><button class="still" data-zoom="entry"><img src="../assets/feature/jump-in.webp" loading="lazy" alt="新存档跳关，只出现一条读盘提示"></button><figcaption>跳关 · 只讲读盘</figcaption></figure>
+    <figure><button class="still" data-zoom="stock"><img src="../assets/feature/empty-tool.webp" loading="lazy" alt="引路灯库存为零，仍可看演示"></button><figcaption>空库存 · 仍能看演示</figcaption></figure>
+   </div>
+  </div>
+ </div>
+ <p class="aside"><strong>顺玩和跳关</strong>顺玩时，每件道具在开放前一关首次通关时发放。查一窗和引路灯每关二选一，纠错可额外用一次。考虑到评委可能直接跳关，我把「已解锁」与「已持有」分开。跳关不补发此前的奖励，零库存也能看演示。</p>
+</section>
+<section class="chapter" id="look">
+ <div class="heading"><b>04</b><h2>题材选择</h2><i></i><small>ART DIRECTION</small></div>
+ <div class="spread">
+  <div class="duo" id="look-visual">
+   <figure><button class="still" data-zoom="garden"><img src="../assets/feature/garden.webp" loading="lazy" alt="早期花田题材的第 22 关"></button><figcaption>早期 · 花田心愿</figcaption></figure>
+   <figure><button class="still" data-zoom="street"><img src="../assets/feature/lane-22.webp" loading="lazy" alt="同一道题在晚安，灯火巷中的呈现"></button><figcaption>当前 · 晚安，灯火巷</figcaption></figure>
+  </div>
+  <div class="copy">
+   <div class="sub">同一道题，两种表达</div>
+   <h3>为什么把种花改成点灯？</h3>
+   <p>我用同一批谜题对照了六种题材。统计 50 关的答案后发现，432 扇亮窗中，有 132 扇不挨着任何猫头鹰，另有 109 扇能被多只猫头鹰同时看到。</p>
+   <p>我希望同一个设定能解释这两种情况。猫头鹰只负责记录，窗户亮不亮不取决于有没有谁在看。等玩家点完最后一盏灯，亮窗的排列又能组成一张明信片。</p>
+   <div class="options art-tabs" role="group" aria-label="对比题材或查看首关结算"><button value="0" aria-pressed="true">第 22 关对照</button><button value="1" aria-pressed="false">第一封信</button></div>
+   <p class="tab-copy" id="art-note" aria-live="polite">同一张 5 × 5 棋盘，行列和三个角色的目标数字都没变。夜景留在棋盘外，用暖黄亮窗标出解题进度。</p>
+  </div>
+ </div>
+</section>
+<section class="chapter" id="files">
+ <div class="heading"><b>05</b><h2>项目分工</h2><i></i><small>PROJECT NOTES</small></div>
+ <dl class="attribution" id="project-roles">
+  <div><dt>个人工作</dt><dd>确定逐格排除、多条线索合看的玩法方向，评审关序与题材，调整首关教学、道具开放时机和跳关流程。</dd></div>
+  <div><dt>AI 辅助</dt><dd>借助 Codex 讨论方案、实现原型、生成和筛选候选题，配合 AI 美术制作界面与角色素材。</dd></div>
+  <div><dt>验证范围</dt><dd>按行、列和猫头鹰线索逐题枚举，50 题均有唯一解。程序回放检查通关、道具收支与读档。唯一解无法说明玩家能否独立发现推理路径。</dd></div>
+ </dl>
+ <div class="go"><a class="solid" data-game href="play.html" aria-haspopup="dialog" id="again-play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6h5c3 0 4 5 5 10.5.6 4-2 4.5-4 2.4L15 16H9l-3 2.9c-2 2.1-4.6 1.6-4-2.4C3 11 4 6 7 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></svg>完整试玩</a><a class="text-go" id="profile-link" data-via="roles" href="../index.html#role-lane">个人简介与项目分工 <span aria-hidden="true">→</span></a></div>
+</section>
+<div class="yx-end" id="project-end" role="navigation" aria-label="继续阅读">
+ <a class="yx-next next-bus" id="next-project" data-via="end" href="../bus/index.html">
+  <img src="../assets/media/bus-station.svg" width="220" height="148" alt="">
+  <span class="yx-hints"><span class="yx-index">下一个项目 <b>03 / 06</b> · 商业项目</span>
+   <strong>巴士调度解谜游戏</strong>
+   <span class="yx-teaser">全职实习与后续外包合作中的关卡制作经历。从一座只有四个车位的站台出发，了解关卡重排、机制教学与验关复盘。</span>
+  </span>
+  <span class="yx-forward" aria-hidden="true">→</span>
+ </a>
+ <div class="yx-tail"><a class="yx-previous" href="../color-jump/index.html" id="previous-project" data-via="end"><span aria-hidden="true">← </span>上一个项目 · Color Jump</a><span></span><a href="../index.html#works-lane" data-directory id="end-index">项目目录</a><a class="yx-top" href="#overview">回到顶部 ↑</a></div>
+</div>
+</div>
+</main>
+<dialog id="player" aria-labelledby="game-heading">
+  <header class="player-bar">
+    <div class="player-origin"><button id="exit" type="button" autofocus aria-label="返回作品页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回作品页</button>
+    <a id="tool-directory" href="../index.html#works-lane" hidden>项目目录</a></div>
+    <div id="game-heading"><b>晚安，灯火巷</b> <span>月光邮局</span></div>
+    <div class="viewer-tools">
+      <button id="expand" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>全屏</button>
+      <a id="separate" href="play.html" target="_blank" rel="noopener">独立打开 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </header>
+  <div id="game-container">
+    <div class="loading-game" role="status">
+      <b aria-hidden="true"></b>
+      <span>正在载入…</span>
+      <a href="play.html" target="_blank" rel="noopener" id="fallback" hidden>在新标签页中打开 ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="light" aria-labelledby="light-title">
+ <div class="cap"><span id="light-title">实机画面</span><button type="button" aria-label="关闭大图" autofocus>关闭 ×</button></div><img alt="">
+</dialog>
+</body>
+</html>

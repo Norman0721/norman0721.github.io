@@ -1,0 +1,83 @@
+#paper-folio .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#paper-folio .fx-site .twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#paper-folio .twin .pick{min-width:0;--tone:light-dark(#115c82,#85ceef);--cta:light-dark(#126689,#95d8f2);--cta-ink:light-dark(#fff,#0d3049)}
+#paper-folio .twin .night{--tone:light-dark(#623b8c,#cbb0ff);--cta:light-dark(#63418a,#d1b0f9);--cta-ink:light-dark(#fff,#2a133e)}
+#paper-folio .artwork{display:block;position:relative;overflow:hidden;aspect-ratio:1.72;isolation:isolate;background:#51b8f7}
+#paper-folio .night .artwork{background:#183482}
+#paper-folio .artwork img{display:block;width:100%;position:absolute;height:auto;max-width:none;pointer-events:none}
+#paper-folio .artwork .scene{top:50%;transform:translateY(-45.2%);transition:scale .6s;transform-origin:50% 45.2%}
+#paper-folio .night .scene{transform:translateY(-53.4%);transform-origin:50% 53.4%}
+#paper-folio .artwork .bird{width:34%;left:27.8%;top:8.5%;transition:transform .5s}
+#paper-folio .day .artwork:hover .bird{transform:translate(3%,-3%) rotate(5deg)}
+#paper-folio .artwork:focus-visible{outline-offset:-4px}
+#paper-folio .lead{padding:clamp(20px,2.35cqw,30px) 8.6% 0}
+#paper-folio .night .lead{box-shadow:inset 1px 0 var(--rule)}
+#paper-folio .twin .folio-meta{display:flex;align-items:center;gap:12px;color:var(--tone);font:580 clamp(12px,1.23cqw,14px)/1.35 var(--sans)}
+#paper-folio .twin .folio-meta em{font:italic 700 18px/1 Georgia,serif}
+#paper-folio .twin .folio-meta span{width:22px;height:1px;background:currentColor;opacity:.55}
+#paper-folio .fx-site .twin h2{font:700 clamp(34px,4.23cqw,48px)/1.24 var(--serif);letter-spacing:-.047em;color:var(--coal);margin:7px 0}
+#paper-folio .fx-site .twin h2 a{color:inherit}
+#paper-folio .fx-site .night h2{letter-spacing:.025em;font-size:clamp(31px,3.81cqw,43px);line-height:1.376}
+#paper-folio .fx-site .twin p{font:400 clamp(14px,1.5cqw,17px)/1.77 var(--sans);color:var(--copy)}
+#paper-folio .art-links{display:flex;align-items:center;gap:clamp(15px,2cqw,24px);margin:19px 0 22px}
+#paper-folio .twin .art-links a{display:inline-flex;align-items:center;min-height:43px;justify-content:center;gap:8px;font-size:14px;line-height:1.4;font-weight:600;color:var(--tone)}
+#paper-folio .twin .art-links .play-now{background:var(--cta);border-radius:23px;padding:0 19px;color:var(--cta-ink)}
+#paper-folio .twin .play-now svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#paper-folio .twin .art-links>span{font-size:13px;color:var(--faint);margin-left:auto;white-space:nowrap}
+#paper-folio .twin .short-case{display:flex;gap:15px;align-items:center;min-height:63px;border-block:1px solid var(--rule);color:var(--tone)}
+#paper-folio .twin .short-case strong{font-size:13.5px;font-weight:600}
+#paper-folio .twin .short-case span{font:680 clamp(15px,1.55cqw,17px)/1.5 var(--serif);color:var(--coal)}
+#paper-folio .twin i{font:500 20px/1 var(--sans);transition:transform .25s}
+#paper-folio .twin .short-case i{margin-left:auto}
+#paper-folio .twin a:hover i{transform:translateX(4px)}
+#paper-folio .twin :is(.short-case:hover span,h2 a:hover){color:var(--tone)}
+#paper-folio .twin :is(.see-more:hover,h2 a:hover){text-decoration:underline;text-underline-offset:.2em}
+#paper-folio .twin .play-now:hover{filter:brightness(1.13)}
+#paper-folio .twin .play-now:active{transform:translateY(1px)}
+@container folio (max-width:940px){
+ #paper-folio .lead{padding-inline:7%}
+ #paper-folio .twin .art-links>span{font-size:12px}
+ #paper-folio .twin .art-links a{gap:6px;font-size:13px}
+ #paper-folio .twin .art-links .play-now{padding-inline:16px}
+}
+@container folio (max-width:790px){
+ #paper-folio .lead{padding-inline:6%}
+ #paper-folio .twin .short-case{gap:9px;min-height:54px}
+ #paper-folio .twin .short-case strong{font-size:12px}
+ #paper-folio .twin .art-links{gap:12px;margin:15px 0}
+ #paper-folio .twin .art-links .play-now{padding-inline:14px}
+ #paper-folio .twin .art-links>span{font-size:11.5px}
+}
+@container folio (max-width:705px){
+ #paper-folio .fx-site .twin{grid-template-columns:100%}
+ #paper-folio .artwork{aspect-ratio:1.8}
+ #paper-folio .lead{padding:18px var(--pad) 0}
+ #paper-folio .night .lead{box-shadow:none}
+ #paper-folio .twin .folio-meta{font-size:13px}
+ #paper-folio .twin .short-case{min-height:53px;gap:12px}
+ #paper-folio .twin .day .short-case{border-bottom:0}
+ #paper-folio .twin .short-case strong{font-size:13px}
+ #paper-folio .twin .short-case span{font-size:clamp(15px,4.3cqw,17.5px)}
+ #paper-folio .fx-site .twin h2{font-size:clamp(33px,9cqw,42px);margin:5px 0}
+ #paper-folio .fx-site .night h2{font-size:clamp(29px,8.1cqw,37px)}
+ #paper-folio .fx-site .twin p{font-size:clamp(14px,3.95cqw,16px)}
+ #paper-folio .twin .art-links{gap:17px;margin:12px 0 14px}
+ #paper-folio .twin .art-links a{font-size:14px}
+ #paper-folio .twin .art-links .play-now{padding-inline:16px}
+ #paper-folio .twin .art-links>span{font-size:12px}
+ #paper-folio .artwork .bird{top:6%}
+}
+@container folio (max-width:365px){
+ #paper-folio .twin .art-links{gap:11px}
+ #paper-folio .twin .art-links a{font-size:13px}
+ #paper-folio .twin .art-links .play-now{padding-inline:13px}
+ #paper-folio .twin .art-links>span{font-size:11.5px}
+ #paper-folio .twin .short-case{gap:9px}
+ #paper-folio .twin .short-case span{font-size:14px}
+ #paper-folio .twin .folio-meta{gap:9px;font-size:12px}
+}
+@container folio (max-width:319px){
+ #paper-folio .twin .art-links>span{display:none}
+ #paper-folio .twin .short-case strong{display:none}
+}
+@media(prefers-reduced-motion:reduce){#paper-folio .twin *{transition:none!important;transform-origin:center}}

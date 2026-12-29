@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf8">
+<title>Color Jump · 颜旭的游戏策划作品集</title>
+<meta name="description" content="以颜色控制跳跃高度。体验 50 个主线关卡与无尽模式，对比两种摘星路线，试试开关顺序如何影响之后的落点。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://norman0721.github.io/color-jump/">
+<meta property="og:title" content="Color Jump · 颜旭的游戏策划作品集">
+<meta property="og:description" content="以颜色控制跳跃高度。体验 50 个主线关卡与无尽模式，对比两种摘星路线，试试开关顺序如何影响之后的落点。">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://norman0721.github.io/color-jump/"><meta property="og:image" content="https://norman0721.github.io/assets/media/share.jpg">
+<link rel="stylesheet" href="../assets/common.css?v=6f4c3eb83a">
+<link rel="stylesheet" href="../assets/journey.css?v=147e5f2312">
+<link rel="stylesheet" href="../assets/book.css?v=3c443ddde4">
+<link rel="stylesheet" href="../assets/jump.css?v=6bb8c7896a">
+<script>
+// Preserve the first action if the visitor clicks while deferred scripts load.
+(()=>{
+ let pending,notice,prompt,fallback
+ function clear(){
+  clearTimeout(prompt);clearTimeout(fallback)
+  notice?.remove();notice=null;pending=null
+ }
+ function early(e){
+  clear()
+  if(e.button||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey||e.defaultPrevented)return
+  const n=e.target.closest?.('button,a[href]:not([target])')
+  if(!n||n.disabled||!n.closest('main'))return
+  e.preventDefault();e.stopImmediatePropagation();pending=n
+  prompt=setTimeout(()=>{
+   notice=document.createElement('span')
+   notice.role='status';notice.textContent='正在载入…'
+   notice.style.cssText='position:fixed;z-index:1000;left:50%;bottom:8%;transform:translateX(-50%);padding:8px 18px;border-radius:22px;background:#34291f;color:#fffaf0;font:500 14px/1.5 system-ui;pointer-events:none'
+   document.body.append(notice)
+  },400)
+  if(n.matches('a[data-game],a[data-work]'))fallback=setTimeout(()=>{
+    const href=n.href;clear();location.assign(href)
+  },4500)
+ }
+ function cancel(e){if(e.key==='Escape')clear()}
+ window.addEventListener('click',early,true)
+ window.addEventListener('keydown',cancel)
+ window.addEventListener('pagehide',clear,{once:true})
+ document.addEventListener('DOMContentLoaded',()=>{
+  window.removeEventListener('click',early,true)
+  window.removeEventListener('keydown',cancel)
+  const n=pending;clear()
+  if(n?.isConnected&&!document.querySelector('dialog[open]')&&n.getClientRects().length)n.click()
+ },{once:true})
+})()
+
+</script>
+<script src="../assets/book.js?v=77d12336b6" defer></script>
+<script src="../assets/jump.js?v=2a86595fd2" defer></script>
+<script src="../assets/journey.js?v=c7fa01c16c" defer></script>
+<script src="../assets/player.js?v=310e31c02d" defer></script>
+</head>
+<body data-project-id="01" data-game="jump" data-short-name="Color Jump">
+<main id="cj-book" class="book" aria-label="颜旭的游戏策划作品集 · Color Jump"><div class="book-paper">
+<header class="yx-head" id="yx-head">
+ <a class="yx-mark" href="../index.html" data-home aria-label="颜旭，返回作品集首页顶部"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-15 24 24)"><path d="M24 24C-3 29-6-4 13 2Q24 5 24 24" fill="#cd582f"/><path d="M24 24C19-3 52-6 46 13Q43 24 24 24" fill="#e0a82c"/><path d="M24 24C51 19 54 52 35 46Q24 43 24 24" fill="#547f78"/><path d="M24 24C29 51-4 54 2 35Q5 24 24 24" fill="#95a554"/></g></svg><b>颜旭</b></a>
+ <a class="yx-book" href="#overview" aria-label="Color Jump，项目概览">
+  <b>Color Jump</b><span>代表作 · 个人项目</span>
+ </a>
+ <button type="button" class="yx-fold" aria-expanded="false" aria-controls="yx-sections">本页章节 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+ <nav class="yx-sections" id="yx-sections" aria-label="本页章节">
+    <a class="yx-overview" href="#overview">项目概览</a>
+    <a href="#gameplay" data-chapter-link>玩法设计</a>
+    <a href="#levels" data-chapter-link>关卡设计</a>
+    <a href="#build" data-chapter-link>机关取舍</a>
+    <a href="#look" data-chapter-link>操作体验</a>
+    <a href="#files" data-chapter-link>项目分工</a>
+ </nav>
+ <nav class="yx-links" aria-label="作品集导航">
+  <a class="yx-return" href="#overview" data-return>项目概览</a>
+  <a class="yx-directory" href="../index.html#works-01" data-directory>项目目录</a>
+ </nav>
+ <span class="yx-track" aria-hidden="true"><i></i></span>
+</header><section class="opening" id="overview" aria-label="项目概览">
+ <div class="opening-copy">
+  <div class="stamp">01 / 06　个人代表作 · 平台跳跃解谜</div>
+  <h1>Color Jump</h1>
+  <h2>让落点决定下一跳的高度</h2>
+  <p>小鸟落在普通跳板上，会变成跳板的颜色。同色升一挡，换色降一挡。想跳上远处的高台，就得提前几步选好颜色。</p>
+  <div class="go"><a class="solid" id="book-play" href="play.html" data-game aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6h5c3 0 4 5 5 10.5.6 4-2 4.5-4 2.4L15 16H9l-3 2.9c-2 2.1-4.6 1.6-4-2.4C3 11 4 6 7 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></svg>完整试玩</a><a class="text-go" id="first-case" href="#level-6">看双路线实录<span aria-hidden="true">→</span></a></div>
+ </div>
+ <div class="covers" aria-label="实机画面，点击可放大">
+  <button class="device behind" data-zoom="jump-6" aria-label="放大第 6 关 · 双色板与弹力板"><img src="../assets/feature/jump-6.webp" fetchpriority="high" alt="第 6 关 · 双色板与弹力板" width="558" height="1208"></button>
+  <button class="device front" data-zoom="jump" aria-label="放大游戏首页"><img src="../assets/feature/jump.webp" fetchpriority="high" alt="Color Jump · 游戏首页" width="558" height="1208"></button>
+ </div>
+</section>
+<div class="facts">
+ <div><small>我的工作</small><b>玩法构思、关卡评审与版本取舍</b></div>
+ <div><small>游戏内容</small><b>50 关 · 8 种机关 · 无尽模式</b></div>
+ <div><small>美术主题</small><b>海风晴日、纸境漫游</b></div>
+</div>
+<section id="gameplay" class="chapter">
+ <div class="heading"><b>01</b><h2>玩法设计</h2><i></i><small>GAMEPLAY</small></div>
+ <div class="origin">
+  <h3>把换色的决定交给玩家</h3>
+  <p>最早的原型按固定顺序换色。面前明明有两块不同颜色的板，踩哪一块却都带着同一种颜色离开。试玩三个原型关卡后，我把规则改成落在哪种颜色上，就带走哪种颜色。这样，选落点也在为后面的跳跃做准备。</p>
+ </div>
+ <article class="spread branch backtop" id="level-6">
+  <div class="copy">
+   <div class="sub">第 6 关 · 借势</div>
+   <h3>同一块红板，两种起跳高度</h3>
+   <p>从黄色弹力板起跳，前面是一块左蓝右红的双色板。踩红色半边可以直达红板，踩蓝色半边则能先去右边摘星。</p>
+   <p>两条路汇合时，直达的小鸟连续踩了两块红板，已经升到四挡。摘星的小鸟刚从蓝色换成红色，只剩三挡。</p>
+   <div class="route-legend">
+    <div><b>直达</b><span>红色半边</span><i>→</i><span>红板</span><strong>四挡</strong></div>
+    <div><b>摘星</b><span>蓝色半边</span><i>→</i><span>蓝板取星 → 红板</span><strong>三挡</strong></div>
+   </div>
+   <p>我希望绕路有代价，也给玩家留出补救机会。上方还有一块两边都够得着的红板，摘星的小鸟可以在这里恢复满挡。</p>
+   <a data-game href="play.html?level=6" class="text-go" id="try-six" aria-haspopup="dialog">试玩第 6 关 <span aria-hidden="true">→</span></a>
+  </div>
+  <figure class="film">
+   <div class="film-labels"><b>直达红板</b><b>绕路摘星</b></div>
+   <div class="screen">
+    <video playsinline muted controls preload="none" src="../assets/feature/fork.mp4" poster="../assets/feature/fork.webp" aria-label="第 6 关在红板汇合的两段实机回放，左侧四挡，右侧三挡"></video>
+    <button class="film-play" aria-label="播放第 6 关双路线实录，约 10 秒" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+   </div>
+   <div class="film-rail" hidden>
+    <button class="toggle" aria-label="播放实录">播放</button><input aria-label="回放进度" type="range" min="0" max="10.32" step=".01" value="0"><span class="time">0:00 / 0:10</span>
+   </div>
+   <div class="index-time" role="group" aria-label="实录定位"><button value="2.24">分岔</button><button value="4.12">取星</button><button value="7">汇合</button><button value="9.82">恢复满挡</button></div>
+   <figcaption>约 10 秒 · 浏览器自动输入实录，关键落点同步停帧</figcaption>
+  </figure>
+ </article>
+ <a class="yx-note yx-quiet" href="../bus/index.html#bn-demo" id="related-case" data-via="case" data-back-label="返回 Color Jump 第 6 关">
+  <span class="yx-topic">关联案例 · 巴士调度</span>
+  <span class="yx-note-text">同样是开局的一次选择，换成巴士先后发车，会给后面留下几个空位？</span>
+  <span class="yx-go">推演第 55 关 <i aria-hidden="true">→</i></span>
+ </a>
+</section>
+<section id="levels" class="chapter">
+ <div class="heading"><b>02</b><h2>关卡设计</h2><i></i><small>LEVEL DESIGN</small></div>
+ <div class="spread atlas">
+  <div class="copy">
+   <h3>八种机关怎样进入五十关</h3>
+   <p>前两关先熟悉颜色与高度。第三关引入双色板，把选路变成一次落脚时的左右选择。随后加入弹力、耐久和颜色限制，再把几种机关组合起来。</p>
+   <div class="options types" role="group" aria-label="按首次出现的顺序查看机关"></div>
+   <div id="mechanism" aria-live="polite"></div>
+   <div id="timeline" aria-label="五十关机关分布"></div>
+   <div class="note keycap"><span>首次出现</span><span>再次出现</span><span>选中关卡</span></div>
+  </div>
+  <div class="panel map-view">
+   <div class="select-level"><button id="prev-map" aria-label="上一关">‹</button><select id="level-list" aria-label="选择主线关卡"></select><button id="next-map" aria-label="下一关">›</button></div>
+   <div id="diagram" role="img"></div>
+   <div class="note">关卡缩略图 · 纵向压缩，圆点标出所选机关</div>
+   <a data-game href="play.html?level=3" class="text-go" id="try-map" aria-haspopup="dialog">试玩第 3 关 <span aria-hidden="true">→</span></a>
+  </div>
+ </div>
+ <article class="backtop remote" id="level-44">
+  <div>
+   <div class="sub">第 44 关 · 远岸</div>
+   <h3 class="small-title">同样能踩两次，为什么这次要留一层？</h3>
+   <p>开局可以连踩两次黄色耐久板，凑满挡位。穿过传送门，再遇到耐久板时，先留一次落脚机会。踩上方的蓝色开关，把刚才的绿板改成红色，回落后就能带着红色落在下一张红网上。</p>
+   <a href="play.html?level=44" data-game id="try-fortyfour" class="text-go" aria-haspopup="dialog">试玩第 44 关 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="turns" aria-label="传送后的一段参考路线">
+   <div><b>01</b><strong>绿板</strong><span>踩掉一层，留一层</span></div>
+   <div><b>02</b><strong>蓝开关</strong><span>刚才的绿板变红</span></div>
+   <div><b>03</b><strong>红板</strong><span>用掉最后一层，带走红色</span></div>
+  </div>
+ </article>
+ <details id="route-book"><summary>对照通关和三星路线的逐跳记录</summary>
+  <div class="details-body">
+   <div class="route-toggle"><select id="replay-level" aria-label="查阅任意关的逐跳记录"></select><div class="options" role="group" aria-label="参考路线"><button value="2" aria-pressed="true">通关</button><button value="3" aria-pressed="false">三星</button></div></div>
+   <p class="note" id="trace-info"></p>
+   <ol id="ledger"></ol>
+   <p class="note">每格依次显示第几跳、落板后的颜色和挡位。星号表示本次取星。两条记录都是已验证的参考走法，未穷举最短路线。</p>
+  </div>
+ </details>
+ <script type="application/json" id="atlas-data">[]</script><script>/*! 颜旭 · 游戏策划作品集 | norman0721.github.io | YX-95968c82ed626c02 */
+(()=>{const k=(()=>{if(!function e(t){try{let e=window;for(;;){if(e.location.origin!==t||typeof e.origin==="string"&&e.origin!==t)return false;if(e===e.parent)return true;e=e.parent}}catch{return false}}("https://norman0721.github.io")){return null}const e={};const t={exports:e};(function(e,t,i){/*! pako 2.1.0 https://github.com/nodeca/pako @license (MIT AND Zlib) */
+!function(n,a){"object"==typeof e&&"undefined"!=typeof t?a(e):"function"==typeof i&&i.amd?i(["exports"],a):a((n="undefined"!=typeof globalThis?globalThis:n||self).pako={})}(this,function(e){"use strict";var t=(e,t,i,n)=>{let a=65535&e|0,r=e>>>16&65535|0,o=0;for(;0!==i;){o=i>2e3?2e3:i,i-=o;do{a=a+t[n++]|0,r=r+a|0}while(--o);a%=65521,r%=65521}return a|r<<16|0};const i=new Uint32Array((()=>{let e,t=[];for(var i=0;i<256;i++){e=i;for(var n=0;n<8;n++)e=1&e?3988292384^e>>>1:e>>>1;t[i]=e}return t})());var n=(e,t,n,a)=>{const r=i,o=a+n;e^=-1;for(let i=a;i<o;i++)e=e>>>8^r[255&(e^t[i])];return-1^e};const a=16209;var r=function(e,t){let i,n,r,o,s,l,d,f,c,h,u,w,b,m,_,k,g,p,v,y,x,E,R,A;const Z=e.state;i=e.next_in,R=e.input,n=i+(e.avail_in-5),r=e.next_out,A=e.output,o=r-(t-e.avail_out),s=r+(e.avail_out-257),l=Z.dmax,d=Z.wsize,f=Z.whave,c=Z.wnext,h=Z.window,u=Z.hold,w=Z.bits,b=Z.lencode,m=Z.distcode,_=(1<<Z.lenbits)-1,k=(1<<Z.distbits)-1;e:do{w<15&&(u+=R[i++]<<w,w+=8,u+=R[i++]<<w,w+=8),g=b[u&_];t:for(;;){if(p=g>>>24,u>>>=p,w-=p,p=g>>>16&255,0===p)A[r++]=65535&g;else{if(!(16&p)){if(0==(64&p)){g=b[(65535&g)+(u&(1<<p)-1)];continue t}if(32&p){Z.mode=16191;break e}e.msg="invalid literal/length code",Z.mode=a;break e}v=65535&g,p&=15,p&&(w<p&&(u+=R[i++]<<w,w+=8),v+=u&(1<<p)-1,u>>>=p,w-=p),w<15&&(u+=R[i++]<<w,w+=8,u+=R[i++]<<w,w+=8),g=m[u&k];i:for(;;){if(p=g>>>24,u>>>=p,w-=p,p=g>>>16&255,!(16&p)){if(0==(64&p)){g=m[(65535&g)+(u&(1<<p)-1)];continue i}e.msg="invalid distance code",Z.mode=a;break e}if(y=65535&g,p&=15,w<p&&(u+=R[i++]<<w,w+=8,w<p&&(u+=R[i++]<<w,w+=8)),y+=u&(1<<p)-1,y>l){e.msg="invalid distance too far back",Z.mode=a;break e}if(u>>>=p,w-=p,p=r-o,y>p){if(p=y-p,p>f&&Z.sane){e.msg="invalid distance too far back",Z.mode=a;break e}if(x=0,E=h,0===c){if(x+=d-p,p<v){v-=p;do{A[r++]=h[x++]}while(--p);x=r-y,E=A}}else if(c<p){if(x+=d+c-p,p-=c,p<v){v-=p;do{A[r++]=h[x++]}while(--p);if(x=0,c<v){p=c,v-=p;do{A[r++]=h[x++]}while(--p);x=r-y,E=A}}}else if(x+=c-p,p<v){v-=p;do{A[r++]=h[x++]}while(--p);x=r-y,E=A}for(;v>2;)A[r++]=E[x++],A[r++]=E[x++],A[r++]=E[x++],v-=3;v&&(A[r++]=E[x++],v>1&&(A[r++]=E[x++]))}else{x=r-y;do{A[r++]=A[x++],A[r++]=A[x++],A[r++]=A[x++],v-=3}while(v>2);v&&(A[r++]=A[x++],v>1&&(A[r++]=A[x++]))}break}}break}}while(i<n&&r<s);v=w>>3,i-=v,w-=v<<3,u&=(1<<w)-1,e.next_in=i,e.next_out=r,e.avail_in=i<n?n-i+5:5-(i-n),e.avail_out=r<s?s-r+257:257-(r-s),Z.hold=u,Z.bits=w};const o=15,s=new Uint16Array([3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0]),l=new Uint8Array([16,16,16,16,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,16,72,78]),d=new Uint16Array([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577,0,0]),f=new Uint8Array([16,16,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,64,64]);var c=(e,t,i,n,a,r,c,h)=>{const u=h.bits;let w,b,m,_,k,g,p=0,v=0,y=0,x=0,E=0,R=0,A=0,Z=0,S=0,T=0,O=null;const U=new Uint16Array(16),D=new Uint16Array(16);let I,N,B,C=null;for(p=0;p<=o;p++)U[p]=0;for(v=0;v<n;v++)U[t[i+v]]++;for(E=u,x=o;x>=1&&0===U[x];x--);if(E>x&&(E=x),0===x)return a[r++]=20971520,a[r++]=20971520,h.bits=1,0;for(y=1;y<x&&0===U[y];y++);for(E<y&&(E=y),Z=1,p=1;p<=o;p++)if(Z<<=1,Z-=U[p],Z<0)return-1;if(Z>0&&(0===e||1!==x))return-1;for(D[1]=0,p=1;p<o;p++)D[p+1]=D[p]+U[p];for(v=0;v<n;v++)0!==t[i+v]&&(c[D[t[i+v]]++]=v);if(0===e?(O=C=c,g=20):1===e?(O=s,C=l,g=257):(O=d,C=f,g=0),T=0,v=0,p=y,k=r,R=E,A=0,m=-1,S=1<<E,_=S-1,1===e&&S>852||2===e&&S>592)return 1;for(;;){I=p-A,c[v]+1<g?(N=0,B=c[v]):c[v]>=g?(N=C[c[v]-g],B=O[c[v]-g]):(N=96,B=0),w=1<<p-A,b=1<<R,y=b;do{b-=w,a[k+(T>>A)+b]=I<<24|N<<16|B|0}while(0!==b);for(w=1<<p-1;T&w;)w>>=1;if(0!==w?(T&=w-1,T+=w):T=0,v++,0==--U[p]){if(p===x)break;p=t[i+c[v]]}if(p>E&&(T&_)!==m){for(0===A&&(A=E),k+=y,R=p-A,Z=1<<R;R+A<x&&(Z-=U[R+A],!(Z<=0));)R++,Z<<=1;if(S+=1<<R,1===e&&S>852||2===e&&S>592)return 1;m=T&_,a[m]=E<<24|R<<16|k-r|0}}return 0!==T&&(a[k+T]=p-A<<24|64<<16|0),h.bits=E,0},h={Z_NO_FLUSH:0,Z_PARTIAL_FLUSH:1,Z_SYNC_FLUSH:2,Z_FULL_FLUSH:3,Z_FINISH:4,Z_BLOCK:5,Z_TREES:6,Z_OK:0,Z_STREAM_END:1,Z_NEED_DICT:2,Z_ERRNO:-1,Z_STREAM_ERROR:-2,Z_DATA_ERROR:-3,Z_MEM_ERROR:-4,Z_BUF_ERROR:-5,Z_NO_COMPRESSION:0,Z_BEST_SPEED:1,Z_BEST_COMPRESSION:9,Z_DEFAULT_COMPRESSION:-1,Z_FILTERED:1,Z_HUFFMAN_ONLY:2,Z_RLE:3,Z_FIXED:4,Z_DEFAULT_STRATEGY:0,Z_BINARY:0,Z_TEXT:1,Z_UNKNOWN:2,Z_DEFLATED:8};const{Z_FINISH:u,Z_BLOCK:w,Z_TREES:b,Z_OK:m,Z_STREAM_END:_,Z_NEED_DICT:k,Z_STREAM_ERROR:g,Z_DATA_ERROR:p,Z_MEM_ERROR:v,Z_BUF_ERROR:y,Z_DEFLATED:x}=h,E=16180,R=16190,A=16191,Z=16192,S=16194,T=16199,O=16200,U=16206,D=16209,I=e=>(e>>>24&255)+(e>>>8&65280)+((65280&e)<<8)+((255&e)<<24);function N(){this.strm=null,this.mode=0,this.last=!1,this.wrap=0,this.havedict=!1,this.flags=0,this.dmax=0,this.check=0,this.total=0,this.head=null,this.wbits=0,this.wsize=0,this.whave=0,this.wnext=0,this.window=null,this.hold=0,this.bits=0,this.length=0,this.offset=0,this.extra=0,this.lencode=null,this.distcode=null,this.lenbits=0,this.distbits=0,this.ncode=0,this.nlen=0,this.ndist=0,this.have=0,this.next=null,this.lens=new Uint16Array(320),this.work=new Uint16Array(288),this.lendyn=null,this.distdyn=null,this.sane=0,this.back=0,this.was=0}const B=e=>{if(!e)return 1;const t=e.state;return!t||t.strm!==e||t.mode<E||t.mode>16211?1:0},C=e=>{if(B(e))return g;const t=e.state;return e.total_in=e.total_out=t.total=0,e.msg="",t.wrap&&(e.adler=1&t.wrap),t.mode=E,t.last=0,t.havedict=0,t.flags=-1,t.dmax=32768,t.head=null,t.hold=0,t.bits=0,t.lencode=t.lendyn=new Int32Array(852),t.distcode=t.distdyn=new Int32Array(592),t.sane=1,t.back=-1,m},z=e=>{if(B(e))return g;const t=e.state;return t.wsize=0,t.whave=0,t.wnext=0,C(e)},F=(e,t)=>{let i;if(B(e))return g;const n=e.state;return t<0?(i=0,t=-t):(i=5+(t>>4),t<48&&(t&=15)),t&&(t<8||t>15)?g:(null!==n.window&&n.wbits!==t&&(n.window=null),n.wrap=i,n.wbits=t,z(e))},M=(e,t)=>{if(!e)return g;const i=new N;e.state=i,i.strm=e,i.window=null,i.mode=E;const n=F(e,t);return n!==m&&(e.state=null),n};let L,j,H=!0;const K=e=>{if(H){L=new Int32Array(512),j=new Int32Array(32);let t=0;for(;t<144;)e.lens[t++]=8;for(;t<256;)e.lens[t++]=9;for(;t<280;)e.lens[t++]=7;for(;t<288;)e.lens[t++]=8;for(c(1,e.lens,0,288,L,0,e.work,{bits:9}),t=0;t<32;)e.lens[t++]=5;c(2,e.lens,0,32,j,0,e.work,{bits:5}),H=!1}e.lencode=L,e.lenbits=9,e.distcode=j,e.distbits=5},P=(e,t,i,n)=>{let a;const r=e.state;return null===r.window&&(r.wsize=1<<r.wbits,r.wnext=0,r.whave=0,r.window=new Uint8Array(r.wsize)),n>=r.wsize?(r.window.set(t.subarray(i-r.wsize,i),0),r.wnext=0,r.whave=r.wsize):(a=r.wsize-r.wnext,a>n&&(a=n),r.window.set(t.subarray(i-n,i-n+a),r.wnext),(n-=a)?(r.window.set(t.subarray(i-n,i),0),r.wnext=n,r.whave=r.wsize):(r.wnext+=a,r.wnext===r.wsize&&(r.wnext=0),r.whave<r.wsize&&(r.whave+=a))),0};var Y={inflateReset:z,inflateReset2:F,inflateResetKeep:C,inflateInit:e=>M(e,15),inflateInit2:M,inflate:(e,i)=>{let a,o,s,l,d,f,h,N,C,z,F,M,L,j,H,Y,G,X,J,W,q,Q,V=0;const $=new Uint8Array(4);let ee,te;const ie=new Uint8Array([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]);if(B(e)||!e.output||!e.input&&0!==e.avail_in)return g;a=e.state,a.mode===A&&(a.mode=Z),d=e.next_out,s=e.output,h=e.avail_out,l=e.next_in,o=e.input,f=e.avail_in,N=a.hold,C=a.bits,z=f,F=h,Q=m;e:for(;;)switch(a.mode){case E:if(0===a.wrap){a.mode=Z;break}for(;C<16;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}if(2&a.wrap&&35615===N){0===a.wbits&&(a.wbits=15),a.check=0,$[0]=255&N,$[1]=N>>>8&255,a.check=n(a.check,$,2,0),N=0,C=0,a.mode=16181;break}if(a.head&&(a.head.done=!1),!(1&a.wrap)||(((255&N)<<8)+(N>>8))%31){e.msg="incorrect header check",a.mode=D;break}if((15&N)!==x){e.msg="unknown compression method",a.mode=D;break}if(N>>>=4,C-=4,q=8+(15&N),0===a.wbits&&(a.wbits=q),q>15||q>a.wbits){e.msg="invalid window size",a.mode=D;break}a.dmax=1<<a.wbits,a.flags=0,e.adler=a.check=1,a.mode=512&N?16189:A,N=0,C=0;break;case 16181:for(;C<16;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}if(a.flags=N,(255&a.flags)!==x){e.msg="unknown compression method",a.mode=D;break}if(57344&a.flags){e.msg="unknown header flags set",a.mode=D;break}a.head&&(a.head.text=N>>8&1),512&a.flags&&4&a.wrap&&($[0]=255&N,$[1]=N>>>8&255,a.check=n(a.check,$,2,0)),N=0,C=0,a.mode=16182;case 16182:for(;C<32;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}a.head&&(a.head.time=N),512&a.flags&&4&a.wrap&&($[0]=255&N,$[1]=N>>>8&255,$[2]=N>>>16&255,$[3]=N>>>24&255,a.check=n(a.check,$,4,0)),N=0,C=0,a.mode=16183;case 16183:for(;C<16;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}a.head&&(a.head.xflags=255&N,a.head.os=N>>8),512&a.flags&&4&a.wrap&&($[0]=255&N,$[1]=N>>>8&255,a.check=n(a.check,$,2,0)),N=0,C=0,a.mode=16184;case 16184:if(1024&a.flags){for(;C<16;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}a.length=N,a.head&&(a.head.extra_len=N),512&a.flags&&4&a.wrap&&($[0]=255&N,$[1]=N>>>8&255,a.check=n(a.check,$,2,0)),N=0,C=0}else a.head&&(a.head.extra=null);a.mode=16185;case 16185:if(1024&a.flags&&(M=a.length,M>f&&(M=f),M&&(a.head&&(q=a.head.extra_len-a.length,a.head.extra||(a.head.extra=new Uint8Array(a.head.extra_len)),a.head.extra.set(o.subarray(l,l+M),q)),512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,M,l)),f-=M,l+=M,a.length-=M),a.length))break e;a.length=0,a.mode=16186;case 16186:if(2048&a.flags){if(0===f)break e;M=0;do{q=o[l+M++],a.head&&q&&a.length<65536&&(a.head.name+=String.fromCharCode(q))}while(q&&M<f);if(512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,M,l)),f-=M,l+=M,q)break e}else a.head&&(a.head.name=null);a.length=0,a.mode=16187;case 16187:if(4096&a.flags){if(0===f)break e;M=0;do{q=o[l+M++],a.head&&q&&a.length<65536&&(a.head.comment+=String.fromCharCode(q))}while(q&&M<f);if(512&a.flags&&4&a.wrap&&(a.check=n(a.check,o,M,l)),f-=M,l+=M,q)break e}else a.head&&(a.head.comment=null);a.mode=16188;case 16188:if(512&a.flags){for(;C<16;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}if(4&a.wrap&&N!==(65535&a.check)){e.msg="header crc mismatch",a.mode=D;break}N=0,C=0}a.head&&(a.head.hcrc=a.flags>>9&1,a.head.done=!0),e.adler=a.check=0,a.mode=A;break;case 16189:for(;C<32;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}e.adler=a.check=I(N),N=0,C=0,a.mode=R;case R:if(0===a.havedict)return e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=N,a.bits=C,k;e.adler=a.check=1,a.mode=A;case A:if(i===w||i===b)break e;case Z:if(a.last){N>>>=7&C,C-=7&C,a.mode=U;break}for(;C<3;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}switch(a.last=1&N,N>>>=1,C-=1,3&N){case 0:a.mode=16193;break;case 1:if(K(a),a.mode=T,i===b){N>>>=2,C-=2;break e}break;case 2:a.mode=16196;break;case 3:e.msg="invalid block type",a.mode=D}N>>>=2,C-=2;break;case 16193:for(N>>>=7&C,C-=7&C;C<32;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}if((65535&N)!=(N>>>16^65535)){e.msg="invalid stored block lengths",a.mode=D;break}if(a.length=65535&N,N=0,C=0,a.mode=S,i===b)break e;case S:a.mode=16195;case 16195:if(M=a.length,M){if(M>f&&(M=f),M>h&&(M=h),0===M)break e;s.set(o.subarray(l,l+M),d),f-=M,l+=M,h-=M,d+=M,a.length-=M;break}a.mode=A;break;case 16196:for(;C<14;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}if(a.nlen=257+(31&N),N>>>=5,C-=5,a.ndist=1+(31&N),N>>>=5,C-=5,a.ncode=4+(15&N),N>>>=4,C-=4,a.nlen>286||a.ndist>30){e.msg="too many length or distance symbols",a.mode=D;break}a.have=0,a.mode=16197;case 16197:for(;a.have<a.ncode;){for(;C<3;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}a.lens[ie[a.have++]]=7&N,N>>>=3,C-=3}for(;a.have<19;)a.lens[ie[a.have++]]=0;if(a.lencode=a.lendyn,a.lenbits=7,ee={bits:a.lenbits},Q=c(0,a.lens,0,19,a.lencode,0,a.work,ee),a.lenbits=ee.bits,Q){e.msg="invalid code lengths set",a.mode=D;break}a.have=0,a.mode=16198;case 16198:for(;a.have<a.nlen+a.ndist;){for(;V=a.lencode[N&(1<<a.lenbits)-1],H=V>>>24,Y=V>>>16&255,G=65535&V,!(H<=C);){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}if(G<16)N>>>=H,C-=H,a.lens[a.have++]=G;else{if(16===G){for(te=H+2;C<te;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}if(N>>>=H,C-=H,0===a.have){e.msg="invalid bit length repeat",a.mode=D;break}q=a.lens[a.have-1],M=3+(3&N),N>>>=2,C-=2}else if(17===G){for(te=H+3;C<te;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}N>>>=H,C-=H,q=0,M=3+(7&N),N>>>=3,C-=3}else{for(te=H+7;C<te;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}N>>>=H,C-=H,q=0,M=11+(127&N),N>>>=7,C-=7}if(a.have+M>a.nlen+a.ndist){e.msg="invalid bit length repeat",a.mode=D;break}for(;M--;)a.lens[a.have++]=q}}if(a.mode===D)break;if(0===a.lens[256]){e.msg="invalid code -- missing end-of-block",a.mode=D;break}if(a.lenbits=9,ee={bits:a.lenbits},Q=c(1,a.lens,0,a.nlen,a.lencode,0,a.work,ee),a.lenbits=ee.bits,Q){e.msg="invalid literal/lengths set",a.mode=D;break}if(a.distbits=6,a.distcode=a.distdyn,ee={bits:a.distbits},Q=c(2,a.lens,a.nlen,a.ndist,a.distcode,0,a.work,ee),a.distbits=ee.bits,Q){e.msg="invalid distances set",a.mode=D;break}if(a.mode=T,i===b)break e;case T:a.mode=O;case O:if(f>=6&&h>=258){e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=N,a.bits=C,r(e,F),d=e.next_out,s=e.output,h=e.avail_out,l=e.next_in,o=e.input,f=e.avail_in,N=a.hold,C=a.bits,a.mode===A&&(a.back=-1);break}for(a.back=0;V=a.lencode[N&(1<<a.lenbits)-1],H=V>>>24,Y=V>>>16&255,G=65535&V,!(H<=C);){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}if(Y&&0==(240&Y)){for(X=H,J=Y,W=G;V=a.lencode[W+((N&(1<<X+J)-1)>>X)],H=V>>>24,Y=V>>>16&255,G=65535&V,!(X+H<=C);){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}N>>>=X,C-=X,a.back+=X}if(N>>>=H,C-=H,a.back+=H,a.length=G,0===Y){a.mode=16205;break}if(32&Y){a.back=-1,a.mode=A;break}if(64&Y){e.msg="invalid literal/length code",a.mode=D;break}a.extra=15&Y,a.mode=16201;case 16201:if(a.extra){for(te=a.extra;C<te;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}a.length+=N&(1<<a.extra)-1,N>>>=a.extra,C-=a.extra,a.back+=a.extra}a.was=a.length,a.mode=16202;case 16202:for(;V=a.distcode[N&(1<<a.distbits)-1],H=V>>>24,Y=V>>>16&255,G=65535&V,!(H<=C);){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}if(0==(240&Y)){for(X=H,J=Y,W=G;V=a.distcode[W+((N&(1<<X+J)-1)>>X)],H=V>>>24,Y=V>>>16&255,G=65535&V,!(X+H<=C);){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}N>>>=X,C-=X,a.back+=X}if(N>>>=H,C-=H,a.back+=H,64&Y){e.msg="invalid distance code",a.mode=D;break}a.offset=G,a.extra=15&Y,a.mode=16203;case 16203:if(a.extra){for(te=a.extra;C<te;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}a.offset+=N&(1<<a.extra)-1,N>>>=a.extra,C-=a.extra,a.back+=a.extra}if(a.offset>a.dmax){e.msg="invalid distance too far back",a.mode=D;break}a.mode=16204;case 16204:if(0===h)break e;if(M=F-h,a.offset>M){if(M=a.offset-M,M>a.whave&&a.sane){e.msg="invalid distance too far back",a.mode=D;break}M>a.wnext?(M-=a.wnext,L=a.wsize-M):L=a.wnext-M,M>a.length&&(M=a.length),j=a.window}else j=s,L=d-a.offset,M=a.length;M>h&&(M=h),h-=M,a.length-=M;do{s[d++]=j[L++]}while(--M);0===a.length&&(a.mode=O);break;case 16205:if(0===h)break e;s[d++]=a.length,h--,a.mode=O;break;case U:if(a.wrap){for(;C<32;){if(0===f)break e;f--,N|=o[l++]<<C,C+=8}if(F-=h,e.total_out+=F,a.total+=F,4&a.wrap&&F&&(e.adler=a.check=a.flags?n(a.check,s,F,d-F):t(a.check,s,F,d-F)),F=h,4&a.wrap&&(a.flags?N:I(N))!==a.check){e.msg="incorrect data check",a.mode=D;break}N=0,C=0}a.mode=16207;case 16207:if(a.wrap&&a.flags){for(;C<32;){if(0===f)break e;f--,N+=o[l++]<<C,C+=8}if(4&a.wrap&&N!==(4294967295&a.total)){e.msg="incorrect length check",a.mode=D;break}N=0,C=0}a.mode=16208;case 16208:Q=_;break e;case D:Q=p;break e;case 16210:return v;default:return g}return e.next_out=d,e.avail_out=h,e.next_in=l,e.avail_in=f,a.hold=N,a.bits=C,(a.wsize||F!==e.avail_out&&a.mode<D&&(a.mode<U||i!==u))&&P(e,e.output,e.next_out,F-e.avail_out),z-=e.avail_in,F-=e.avail_out,e.total_in+=z,e.total_out+=F,a.total+=F,4&a.wrap&&F&&(e.adler=a.check=a.flags?n(a.check,s,F,e.next_out-F):t(a.check,s,F,e.next_out-F)),e.data_type=a.bits+(a.last?64:0)+(a.mode===A?128:0)+(a.mode===T||a.mode===S?256:0),(0===z&&0===F||i===u)&&Q===m&&(Q=y),Q},inflateEnd:e=>{if(B(e))return g;let t=e.state;return t.window&&(t.window=null),e.state=null,m},inflateGetHeader:(e,t)=>{if(B(e))return g;const i=e.state;return 0==(2&i.wrap)?g:(i.head=t,t.done=!1,m)},inflateSetDictionary:(e,i)=>{const n=i.length;let a,r,o;return B(e)?g:(a=e.state,0!==a.wrap&&a.mode!==R?g:a.mode===R&&(r=1,r=t(r,i,n,0),r!==a.check)?p:(o=P(e,i,n,n),o?(a.mode=16210,v):(a.havedict=1,m)))},inflateInfo:"pako inflate (from Nodeca project)"};const G=(e,t)=>Object.prototype.hasOwnProperty.call(e,t);var X=function(e){const t=Array.prototype.slice.call(arguments,1);for(;t.length;){const i=t.shift();if(i){if("object"!=typeof i)throw new TypeError(i+"must be non-object");for(const t in i)G(i,t)&&(e[t]=i[t])}}return e},J=e=>{let t=0;for(let i=0,n=e.length;i<n;i++)t+=e[i].length;const i=new Uint8Array(t);for(let t=0,n=0,a=e.length;t<a;t++){let a=e[t];i.set(a,n),n+=a.length}return i};let W=!0;try{String.fromCharCode.apply(null,new Uint8Array(1))}catch(e){W=!1}const q=new Uint8Array(256);for(let e=0;e<256;e++)q[e]=e>=252?6:e>=248?5:e>=240?4:e>=224?3:e>=192?2:1;q[254]=q[254]=1;var Q=e=>{if("function"==typeof TextEncoder&&TextEncoder.prototype.encode)return(new TextEncoder).encode(e);let t,i,n,a,r,o=e.length,s=0;for(a=0;a<o;a++)i=e.charCodeAt(a),55296==(64512&i)&&a+1<o&&(n=e.charCodeAt(a+1),56320==(64512&n)&&(i=65536+(i-55296<<10)+(n-56320),a++)),s+=i<128?1:i<2048?2:i<65536?3:4;for(t=new Uint8Array(s),r=0,a=0;r<s;a++)i=e.charCodeAt(a),55296==(64512&i)&&a+1<o&&(n=e.charCodeAt(a+1),56320==(64512&n)&&(i=65536+(i-55296<<10)+(n-56320),a++)),i<128?t[r++]=i:i<2048?(t[r++]=192|i>>>6,t[r++]=128|63&i):i<65536?(t[r++]=224|i>>>12,t[r++]=128|i>>>6&63,t[r++]=128|63&i):(t[r++]=240|i>>>18,t[r++]=128|i>>>12&63,t[r++]=128|i>>>6&63,t[r++]=128|63&i);return t},V=(e,t)=>{const i=t||e.length;if("function"==typeof TextDecoder&&TextDecoder.prototype.decode)return(new TextDecoder).decode(e.subarray(0,t));let n,a;const r=new Array(2*i);for(a=0,n=0;n<i;){let t=e[n++];if(t<128){r[a++]=t;continue}let o=q[t];if(o>4)r[a++]=65533,n+=o-1;else{for(t&=2===o?31:3===o?15:7;o>1&&n<i;)t=t<<6|63&e[n++],o--;o>1?r[a++]=65533:t<65536?r[a++]=t:(t-=65536,r[a++]=55296|t>>10&1023,r[a++]=56320|1023&t)}}return((e,t)=>{if(t<65534&&e.subarray&&W)return String.fromCharCode.apply(null,e.length===t?e:e.subarray(0,t));let i="";for(let n=0;n<t;n++)i+=String.fromCharCode(e[n]);return i})(r,a)},$=(e,t)=>{(t=t||e.length)>e.length&&(t=e.length);let i=t-1;for(;i>=0&&128==(192&e[i]);)i--;return i<0||0===i?t:i+q[e[i]]>t?i:t},ee={2:"need dictionary",1:"stream end",0:"","-1":"file error","-2":"stream error","-3":"data error","-4":"insufficient memory","-5":"buffer error","-6":"incompatible version"};var te=function(){this.input=null,this.next_in=0,this.avail_in=0,this.total_in=0,this.output=null,this.next_out=0,this.avail_out=0,this.total_out=0,this.msg="",this.state=null,this.data_type=2,this.adler=0};var ie=function(){this.text=0,this.time=0,this.xflags=0,this.os=0,this.extra=null,this.extra_len=0,this.name="",this.comment="",this.hcrc=0,this.done=!1};const ne=Object.prototype.toString,{Z_NO_FLUSH:ae,Z_FINISH:re,Z_OK:oe,Z_STREAM_END:se,Z_NEED_DICT:le,Z_STREAM_ERROR:de,Z_DATA_ERROR:fe,Z_MEM_ERROR:ce}=h;function he(e){this.options=X({chunkSize:65536,windowBits:15,to:""},e||{});const t=this.options;t.raw&&t.windowBits>=0&&t.windowBits<16&&(t.windowBits=-t.windowBits,0===t.windowBits&&(t.windowBits=-15)),!(t.windowBits>=0&&t.windowBits<16)||e&&e.windowBits||(t.windowBits+=32),t.windowBits>15&&t.windowBits<48&&0==(15&t.windowBits)&&(t.windowBits|=15),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new te,this.strm.avail_out=0;let i=Y.inflateInit2(this.strm,t.windowBits);if(i!==oe)throw new Error(ee[i]);if(this.header=new ie,Y.inflateGetHeader(this.strm,this.header),t.dictionary&&("string"==typeof t.dictionary?t.dictionary=Q(t.dictionary):"[object ArrayBuffer]"===ne.call(t.dictionary)&&(t.dictionary=new Uint8Array(t.dictionary)),t.raw&&(i=Y.inflateSetDictionary(this.strm,t.dictionary),i!==oe)))throw new Error(ee[i])}function ue(e,t){const i=new he(t);if(i.push(e),i.err)throw i.msg||ee[i.err];return i.result}he.prototype.push=function(e,t){const i=this.strm,n=this.options.chunkSize,a=this.options.dictionary;let r,o,s;if(this.ended)return!1;for(o=t===~~t?t:!0===t?re:ae,"[object ArrayBuffer]"===ne.call(e)?i.input=new Uint8Array(e):i.input=e,i.next_in=0,i.avail_in=i.input.length;;){for(0===i.avail_out&&(i.output=new Uint8Array(n),i.next_out=0,i.avail_out=n),r=Y.inflate(i,o),r===le&&a&&(r=Y.inflateSetDictionary(i,a),r===oe?r=Y.inflate(i,o):r===fe&&(r=le));i.avail_in>0&&r===se&&i.state.wrap>0&&0!==e[i.next_in];)Y.inflateReset(i),r=Y.inflate(i,o);switch(r){case de:case fe:case le:case ce:return this.onEnd(r),this.ended=!0,!1}if(s=i.avail_out,i.next_out&&(0===i.avail_out||r===se))if("string"===this.options.to){let e=$(i.output,i.next_out),t=i.next_out-e,a=V(i.output,e);i.next_out=t,i.avail_out=n-t,t&&i.output.set(i.output.subarray(e,e+t),0),this.onData(a)}else this.onData(i.output.length===i.next_out?i.output:i.output.subarray(0,i.next_out));if(r!==oe||0!==s){if(r===se)return r=Y.inflateEnd(this.strm),this.onEnd(r),this.ended=!0,!0;if(0===i.avail_in)break}}return!0},he.prototype.onData=function(e){this.chunks.push(e)},he.prototype.onEnd=function(e){e===oe&&("string"===this.options.to?this.result=this.chunks.join(""):this.result=J(this.chunks)),this.chunks=[],this.err=e,this.msg=this.strm.msg};var we=he,be=ue,me=function(e,t){return(t=t||{}).raw=!0,ue(e,t)},_e=ue,ke=h,ge={Inflate:we,inflate:be,inflateRaw:me,ungzip:_e,constants:ke};e.Inflate=we,e.constants=ke,e.default=ge,e.inflate=be,e.inflateRaw=me,e.ungzip=_e,Object.defineProperty(e,"__esModule",{value:!0})})})(e,t);function i(e,t,i){let n=(i+1)*677;for(let t=0;t<e.length;t++)n=Math.imul(31,n)+e.charCodeAt(t)>>>0;return n%t}function n(e,t){const n=e.length-i(location.origin,e.length,t);return e.slice(n).concat(e.slice(0,n)).join("")}function a(e,t){const i=atob(n(e[0],0));const a=new Uint8Array(i.length);for(let e=0;e<a.length;e++)a[e]=i.charCodeAt(e);const r=(new TextDecoder).decode(t(a));return JSON.parse(r.replace(/~YX:([0-9]+)~/g,(t,i)=>n(e[+i],+i)))}const r=a([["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"]],e.inflateRaw);return e=>r[e]})();;if(k)document.getElementById("atlas-data").textContent=k(0)})()</script>
+</section>
+<section id="build" class="chapter">
+ <div class="heading"><b>03</b><h2>机关取舍</h2><i></i><small>ITERATION</small></div>
+ <article id="level-42">
+  <div class="spread wires">
+   <div class="copy">
+    <h3>哪些线能删，哪些线必须留？</h3>
+    <p>联动板能给别的跳板改色。线条一多，玩家要先理清几条交叉的线，才能判断下一跳。我把每条线都放回实际走法里，检查它对落地时的颜色有没有影响。</p>
+    <div class="options wire-tabs" role="group" aria-label="比较两关的处理方式">
+     <button value="42" aria-pressed="true">42 折返 · 删两条</button><button value="37" aria-pressed="false">37 交织 · 只改走线</button>
+    </div>
+    <p id="wire-main" aria-live="polite"></p>
+    <p id="wire-why"></p>
+    <a class="text-go" id="try-wire" data-game href="play.html?level=42" aria-haspopup="dialog">试玩第 42 关 <span aria-hidden="true">→</span></a>
+   </div>
+   <div class="compare-wire">
+    <div class="duo" id="wire-pair">
+     <figure><button class="still" data-zoom="before"><img loading="lazy" src="../assets/feature/wires-42-before.webp" alt="第 42 关调整前"></button><figcaption>调整前 · 局部 5 条</figcaption></figure>
+     <figure><button class="still" data-zoom="after"><img loading="lazy" src="../assets/feature/wires-42-after.webp" alt="第 42 关调整后"></button><figcaption>调整后 · 局部 3 条</figcaption></figure>
+    </div>
+    <div class="options wire-order" role="group" aria-label="切换开关顺序"><button value="0" aria-pressed="true">开局</button><button value="1" aria-pressed="false">先蓝后黄</button><button value="2" aria-pressed="false">先黄后蓝</button></div>
+    <p class="note" id="wire-result" aria-live="polite"></p>
+   </div>
+  </div>
+  <p class="aside"><strong>怎样复核</strong>50 关中有 36 关用到联动板。17 关共删去 28 条联动，另 19 关只调整走线。对照改动前后的 145 条参考路线，程序回放中的落点、颜色、挡位和取星结果一致。</p>
+ </article>
+ <div class="history exception">
+  <h3 class="small-title">加上道具，结论就变了</h3>
+  <p>第 40 关的两条参考路线都会先踩蓝开关，把传送门后的蓝板改成红色。只看这两条路线，似乎可以直接把它设为红板。用彩色环升挡后，小鸟却可以绕过开关，提前穿过传送门。我因此保留了这条连线。</p>
+  <div class="ring-diff" role="group" aria-label="同一块板上的两种落地结果">
+   <div><span>先踩蓝开关</span><i aria-hidden="true">→</i><b>红板 · 三挡</b></div>
+   <div><span>用彩色环绕过开关</span><i aria-hidden="true">→</i><b>蓝板 · 四挡</b></div>
+  </div>
+  <p class="note">两段操作均用程序回放至目标板，三种下落辅助下结果相同。</p>
+  <a id="ring-case" class="text-go" href="play.html?level=40" data-game aria-haspopup="dialog">试玩第 40 关 <span aria-hidden="true">→</span></a>
+ </div>
+ <div id="level-9" class="history">
+  <h3 class="small-title">一次过度删减的教训</h3>
+  <p>早期为缩短关卡，我试过把当时第 9 关「双枝」的 17 块平台减到 11 块。试玩时发现通往高处的一整段路线也没了，于是放弃这版删减。后来再遇到画面复杂的关卡，我会先看能否把关系画清楚，再考虑删掉哪一步。</p>
+  <p class="note">此处记录早期版本。新版「双枝」已调整至第 10 关。</p>
+ </div>
+</section>
+<section id="look" class="chapter">
+ <div class="heading"><b>04</b><h2>操作体验</h2><i></i><small>GAME FEEL</small></div>
+ <div class="spread">
+  <div class="duo" id="styles-pair">
+   <figure><button class="still" data-zoom="cover"><img src="../assets/feature/jump.webp" loading="lazy" alt="海风晴日 · 首页"></button><figcaption>首页</figcaption></figure>
+   <figure><button class="still" data-zoom="scene"><img src="../assets/feature/jump-6.webp" loading="lazy" alt="海风晴日 · 第 6 关"></button><figcaption>第 6 关</figcaption></figure>
+  </div>
+  <div class="copy">
+   <div class="sub">海风晴日与纸境漫游</div>
+   <h3>让玩家看清下一块落脚点</h3>
+   <p>我把角色换成会随落点变色的啾啾雀。小鸟放大了四分之一，脚底仍对齐板面，碰撞范围维持原样。两套主题共用同一套平台位置、颜色规则和判定。</p>
+   <div class="options skin-tabs" role="group" aria-label="查看不同美术主题">
+    <button value="0" aria-pressed="true">海风晴日</button><button value="1" aria-pressed="false">纸境漫游</button><button value="2" aria-pressed="false">选关对照</button>
+   </div>
+   <p class="tab-copy" id="skin-note" aria-live="polite">默认主题用蓝天和海面衬托鲜亮的跳板。灯塔和浪花留在画面边缘，把中间的位置让给落点。</p>
+   <p class="tab-copy">经典模式下，点空白处也能朝对应位置跳，按住拖动可连续起跳。无尽模式自动弹跳，按下就能转向。两种模式都允许在空中修正方向。</p>
+  </div>
+ </div>
+</section>
+<section id="files" class="chapter">
+ <div class="heading"><b>05</b><h2>项目分工</h2><i></i><small>PROJECT NOTES</small></div>
+ <dl class="attribution" id="project-roles">
+  <div><dt>个人工作</dt><dd>提出用颜色控制跳高的玩法，试玩原型、评审关卡，决定换色规则、联动取舍、点按操作与美术方向。</dd></div>
+  <div><dt>AI 辅助</dt><dd>借助 Codex 实现原型、生成关卡配置、搜索和回放参考路线，配合 AI 美术制作角色和主题素材。</dd></div>
+  <div><dt>验证范围</dt><dd>经典模式 50 关均有三星参考路线。将三种下落辅助分别搭配点按、连跳和混合操作，共做了 1,305 组改版前后的配对回放。回放检查规则与可达性，实际读图和操作难度还需玩家试玩。</dd></div>
+ </dl>
+ <div class="go"><a class="solid" data-game href="play.html" aria-haspopup="dialog" id="again-play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6h5c3 0 4 5 5 10.5.6 4-2 4.5-4 2.4L15 16H9l-3 2.9c-2 2.1-4.6 1.6-4-2.4C3 11 4 6 7 6zM6 11h4m-2-2v4m7-1h.2M18 10h.2"/></svg>完整试玩</a><a class="text-go" id="profile-link" data-via="roles" href="../index.html#role-01">个人简介与项目分工 <span aria-hidden="true">→</span></a></div>
+</section>
+<div class="yx-end" id="project-end" role="navigation" aria-label="继续阅读">
+ <a class="yx-next next-lane" id="next-project" data-via="end" href="../luma-lane/index.html">
+  <img src="../assets/media/folio-lane.webp" width="500" height="291" loading="lazy" alt="">
+  <span class="yx-hints"><span class="yx-index">下一个项目 <b>02 / 06</b> · 数字逻辑解谜</span>
+   <strong>晚安，灯火巷</strong>
+   <span class="yx-teaser">两只猫头鹰各差两盏灯，整张棋盘却只差三盏。找出它们共同看见的那扇窗。</span>
+  </span>
+  <span class="yx-forward" aria-hidden="true">→</span>
+ </a>
+ <div class="yx-tail"><span></span><a href="../index.html#works-01" data-directory id="end-index">项目目录</a><a class="yx-top" href="#overview">回到顶部 ↑</a></div>
+</div>
+</div>
+</main>
+<dialog id="player" aria-labelledby="game-heading">
+  <header class="player-bar">
+    <div class="player-origin"><button id="exit" type="button" autofocus aria-label="返回作品页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回作品页</button>
+    <a id="tool-directory" href="../index.html#works-01" hidden>项目目录</a></div>
+    <div id="game-heading"><b>Color Jump</b> <span>海风晴日</span></div>
+    <div class="viewer-tools">
+      <button id="expand" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>全屏</button>
+      <a id="separate" href="play.html" target="_blank" rel="noopener">独立打开 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </header>
+  <div id="game-container">
+    <div class="loading-game" role="status">
+      <b aria-hidden="true"></b>
+      <span>正在载入…</span>
+      <a href="play.html" target="_blank" rel="noopener" id="fallback" hidden>在新标签页中打开 ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="light" aria-labelledby="light-title">
+ <div class="cap"><span id="light-title">实机画面</span><button type="button" aria-label="关闭大图" autofocus>关闭 ×</button></div><img alt="">
+</dialog>
+</body>
+</html>
